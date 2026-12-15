@@ -1,8 +1,8 @@
 # CS26B Tetris Project
 
-**Name:**
+**Name:** Jayyhan Suleman
 
-**Roll Number:**
+**Roll Number:** BSCS26002
 
 **Deadline:** 16 December 2026
 
