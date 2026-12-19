@@ -11,6 +11,8 @@ inline colour my_green = {0,255,0};
 inline colour my_blue = {255,0,0};
 inline colour my_yellow = {0,255,255};
 
+inline colour my_darkgreen = {0,100,0};
+
 inline colour my_lightCyan   = { 237, 233, 108 };
 inline colour my_deepBlue    = { 226,   0,   0 };
 inline colour my_goldenrod   = {  56, 162, 229 }; 
