@@ -11,6 +11,8 @@ struct colour {
     int r;
 };
 
-void drawToPicture(const char filename[], Picture &img);
+bool drawToPicture(const char filename[], Picture &img);
 void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
+void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
+
 #endif

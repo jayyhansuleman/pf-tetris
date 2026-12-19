@@ -3,41 +3,59 @@
 #include "picture.h"
 #include <iostream>
 #include <fstream>
+#include <raylib.h>
 using namespace std;
 
 int b = 0, g = 1, r = 2;
 
-void drawToPicture(const char filename[], Picture &img) {
+
+bool drawToPicture(const char filename[], Picture &img) {
     char data_header[54];
     char padding[] = { 0,0,0 };
     int row_padding, pixel_offset;
-    int R = img.H, C = img.W; 
-    int r, c;
+    int R, C; 
+    int r, c = 0;
     int i = 0;
     fstream fin;
-    fin.open(filename, ios::in | ios::out | ios::binary);
+    fin.open(filename, ios::in | ios::binary);
 
     if (!fin) {
         cout << "Background Error: Unable to open file\n";
+        return false;
     }
     else {
         fin.read(data_header, 54);
         if (fin.gcount() < 54) {
             cout << "Background Error: header cant be read" << endl;
+            return false;
         }
         else {
+            C = *((int*)&data_header[18]);            // width  (bytes 18-21)
+            R = *((int*)&data_header[22]);            // height (bytes 22-25)
+            img.H = R;
+            img.W = C;
+
             pixel_offset = *((int*)&data_header[10]); // where pixel data starts
-                row_padding = 0;
-                if ((C * 3) % 4 != 0) row_padding = 4 - ((C * 3) % 4);
-                r = R;
+            fin.seekg(pixel_offset, ios::beg);
+            row_padding = 0;
+            if ((C * 3) % 4 != 0) row_padding = 4 - ((C * 3) % 4);
+            r = R - 1;
             while (r >= 0) {
                 while (c < C) {
                     while (i < 3) {
                         fin.read((char*)&img.pic[r][c][i], 1);
+                        if (!fin) {                             
+                            cout << "Background Error: cant read pixel data\n";
+                            fin.close();
+                            return false;
+                        }
                         i += 1;
                     }
                     c += 1;
                     i = 0;
+                }
+                if (row_padding > 0) {
+                    fin.read(padding, row_padding);
                 }
                 r -= 1;
                 c = 0;
@@ -45,11 +63,7 @@ void drawToPicture(const char filename[], Picture &img) {
         }
     }
     fin.close();
-}
-
-void drawNumbers() {
-    // draw 0
-
+    return true;
 }
 
 void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thickness, colour col) {
@@ -60,14 +74,38 @@ void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thick
         while (n < thickness) {
             i = 0;
             while (i < length && (i + posX) < img.W) {
-                img.pic[posY][posX][b] = col.b;
-                img.pic[posY][posX][g] = col.g;
-                img.pic[posY][posX][r] = col.r;
+                img.pic[n + posY][i + posX][b] = col.b;
+                img.pic[n + posY][i + posX][g] = col.g;
+                img.pic[n + posY][i + posX][r] = col.r;
                 i += 1;
             }
             n += 1;
         }
     }
+}
 
+void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickness, colour col) {
+    //check if valid
+    if (posX >=0 && posX < img.W && posY < img.H && posY >= 0) {
+        int i;
+        int n = 0;
+        while (n < thickness) {
+            i = 0;
+            while (i < length && (posY - i) > 0) {
+                img.pic[posY - i][n + posX][b] = col.b;
+                img.pic[posY - i][n + posX][g] = col.g;
+                img.pic[posY - i][n + posX][r] = col.r;
+                i += 1;
+            }
+            n += 1;
+        }
+    }
+}
+
+void drawNumbers(Picture &img, int posX, int posY, int length, int thickness, colour col, int num) {
+    // draw 0
+    if (num == 0) {
+        drawHorizontalLine(img, posX, posY, 30, 10, {0,0,0});
+    }
 
 }

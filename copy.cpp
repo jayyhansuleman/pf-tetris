@@ -10,6 +10,7 @@ const int MAX_C = 1000;   // maximum columns (width) the program can handle
 // channel 0 = Blue, 1 = Green, 2 = Red   (BMP stores colours as B, G, R)
 // GLOBAL on purpose: 1000 x 1000 x 3 = 3 MB is too big for the stack.
 unsigned char pic[MAX_R][MAX_C][3];
+
  
 int makeimg() {
     char data_header[54];

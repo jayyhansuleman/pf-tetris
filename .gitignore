@@ -3,3 +3,5 @@
 !*.*
 temp.cpp
 copy.cpp
+extras/
+.vs/

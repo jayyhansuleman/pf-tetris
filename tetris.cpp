@@ -13,19 +13,19 @@ Picture img; // Draw everything into this Picture and display() will show it in 
 Picture original_img;
 //bg size 516 × 637
 int main() {
-    img.W = 516;
-    img.H = 637;
-    original_img.W = img.W;
-    original_img.H = img.H;
-    drawToPicture("tetrisbg.bmp",img);
-    drawToPicture("tetrisbg.bmp",original_img);
+    if(!drawToPicture("tetrisbg.bmp",img)) {
+        return 1;
+    }
+    if(!drawToPicture("tetrisbg.bmp",original_img)) {
+        return 1;
+    }
     cout << "Q: quit\n";
-    drawHorizontalLine(img, 390, 260, 100, 40, {0,0,0});
+    drawVerticalLine(img, 390, 260, 100, 40, {0,0,0});
     while (display(img, 1)) {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-        // cout << "{" <<GetMousePosition().x << ", " <<GetMousePosition().y <<"}\n";
+        cout << "{" <<GetMousePosition().x << ", " <<GetMousePosition().y <<"}\n";
         // BeginDrawing();
         //     DrawText("jey", 390, 260, 40, DARKGRAY);
         // EndDrawing();
