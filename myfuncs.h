@@ -4,6 +4,13 @@
 #define MYFUNCS_H
 
 #include "picture.h"
-void drawToPicture(const char filename[], int W, int H, Picture &img);
 
+struct colour {
+    int g;
+    int b;
+    int r;
+};
+
+void drawToPicture(const char filename[], Picture &img);
+void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
 #endif
