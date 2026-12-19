@@ -1,14 +1,19 @@
+//Jayyhan Suleman BSCS26002
+
 #include "picture.h"
 #include "helper.h"
+#include "myfuncs.h"
 #include <iostream>
 using namespace std;
 
+
+
 Picture img; // Draw everything into this Picture and display() will show it in a window.
-
+//bg size 516 × 637
 int main() {
-    img.W = 300;
-    img.H = 600;
-
+    img.W = 516;
+    img.H = 637;
+    drawToPicture("tetrisbg.bmp", img.W, img.H, img);
     cout << "Q: quit\n";
 
     while (display(img, 60)) {
