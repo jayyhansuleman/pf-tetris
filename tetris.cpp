@@ -3,6 +3,7 @@
 #include "picture.h"
 #include "helper.h"
 #include "myfuncs.h"
+#include "my_colours.h"
 #include <iostream>
 #include <raylib.h>
 using namespace std;
@@ -20,7 +21,7 @@ int main() {
         return 1;
     }
     cout << "Q: quit\n";
-    drawVerticalLine(img, 390, 260, 100, 40, {0,0,0});
+    drawVerticalLine(img, 390, 260, 100, 40, my_black);
     while (display(img, 1)) {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends

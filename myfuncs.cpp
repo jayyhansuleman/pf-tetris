@@ -1,9 +1,11 @@
 //Jayyhan Suleman BSCS26002
 #include "myfuncs.h"
 #include "picture.h"
+#include "my_colours.h"
 #include <iostream>
 #include <fstream>
 #include <raylib.h>
+
 using namespace std;
 
 int b = 0, g = 1, r = 2;
@@ -102,10 +104,10 @@ void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickne
     }
 }
 
-void drawNumbers(Picture &img, int posX, int posY, int length, int thickness, colour col, int num) {
+void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int num) {
     // draw 0
     if (num == 0) {
-        drawHorizontalLine(img, posX, posY, 30, 10, {0,0,0});
+        drawHorizontalLine(img, posX, posY, 30*fontsize, 10*fontsize, my_black);
     }
 
 }
