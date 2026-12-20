@@ -176,3 +176,24 @@ void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int
         cout << "Invalid input.\n";
     }
 }
+
+void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int value) {
+    int num;
+    int x = posX;
+    int i = 0;
+    while (value > 0) {
+        num = value;
+        i = 0;
+        while (num > 9) {
+            num = (num - (num % 10)) / 10;
+            i += 1;
+        }
+        drawNumbers(img, x, posY, fontsize, col, num);
+        x += 8*fontsize;
+        while (i > 0) {
+            num = num * 10;
+            i -= 1;
+        }
+        value = value - num;
+    }
+}
