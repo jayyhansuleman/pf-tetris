@@ -1,14 +1,13 @@
 //Jayyhan Suleman BSCS26002
 #include "myfuncs.h"
 #include "picture.h"
-#include "my_colours.h"
 #include <iostream>
 #include <fstream>
 #include <raylib.h>
 
 using namespace std;
 
-int b = 0, g = 1, r = 2;
+int g = 1, b = 2, r = 0;
 
 
 bool drawToPicture(const char filename[], Picture &img) {
@@ -73,12 +72,12 @@ void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thick
     if (posX >=0 && posX < img.W && posY < img.H && posY >= 0) {
         int i;
         int n = 0;
-        while (n < thickness) {
+        while (n < thickness && (posY - n > 0)) {
             i = 0;
             while (i < length && (i + posX) < img.W) {
-                img.pic[n + posY][i + posX][b] = col.b;
-                img.pic[n + posY][i + posX][g] = col.g;
-                img.pic[n + posY][i + posX][r] = col.r;
+                img.pic[posY - n][i + posX][b] = col.b;
+                img.pic[posY - n][i + posX][g] = col.g;
+                img.pic[posY - n][i + posX][r] = col.r;
                 i += 1;
             }
             n += 1;
@@ -91,7 +90,7 @@ void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickne
     if (posX >=0 && posX < img.W && posY < img.H && posY >= 0) {
         int i;
         int n = 0;
-        while (n < thickness) {
+        while (n < thickness && (n + posX) < img.W) {
             i = 0;
             while (i < length && (posY - i) > 0) {
                 img.pic[posY - i][n + posX][b] = col.b;
@@ -106,8 +105,16 @@ void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickne
 
 void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int num) {
     // draw 0
+    int length = 5*fontsize, thickness_H = 3, thickness_V = 1*fontsize;
+    thickness_H *= fontsize*0.2;
+    if (thickness_H <1) {
+        thickness_H = 1;
+    }
     if (num == 0) {
-        drawHorizontalLine(img, posX, posY, 30*fontsize, 10*fontsize, my_black);
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + length, length, thickness_H, col);
+        drawVerticalLine(img, posX, posY + length, length, thickness_V, col);
+        drawVerticalLine(img, posX + length, posY + length, length, thickness_V, col);
     }
 
 }
