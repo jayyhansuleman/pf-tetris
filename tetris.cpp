@@ -21,8 +21,8 @@ int main() {
         return 1;
     }
     cout << "Q: quit\n";
-    drawNumbers(img, 390, 260, 7, my_deepBlue, 0);
-    drawNumbers(img, 90, 260, 7, my_goldenrod, 0);
+    drawNumbers(img, 390, 260, 7, my_deepBlue, 2);
+    drawNumbers(img, 90, 260, 7, my_goldenrod, 1);
     drawNumbers(img, 190, 260, 7, my_lemon, 0);
     drawNumbers(img, 290, 260, 7, my_violet, 0);
     while (display(img, 1)) {

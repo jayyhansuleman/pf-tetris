@@ -116,5 +116,63 @@ void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int
         drawVerticalLine(img, posX, posY + length, length, thickness_V, col);
         drawVerticalLine(img, posX + length, posY + length, length, thickness_V, col);
     }
+    else if (num == 1) {
+        drawVerticalLine(img, posX + length, posY + length, length, thickness_V, col);
+    }
+    else if (num == 2) {
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + length, length+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + (length / 2), length, thickness_H, col);
+        drawVerticalLine(img, posX, posY + length, length / 2, thickness_V, col);
+        drawVerticalLine(img, posX + length, posY + (length / 2), length / 2, thickness_V, col);
+    }
+    else if (num == 3) {
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + length, length+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + (length / 2), length, thickness_H, col);
+        drawVerticalLine(img, posX + length, posY + length, length, thickness_V, col);
+    }
+    else if (num == 4) {
+        drawHorizontalLine(img, posX, posY + (length / 2), length, thickness_H, col);
+        drawVerticalLine(img, posX + length, posY + length, length, thickness_V, col);
+        drawVerticalLine(img, posX, (posY + (length / 2)), (length / 2), thickness_V, col);
+    }
+    else if (num == 5) {
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + length, length+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + (length / 2), length+(thickness_V), thickness_H, col);
 
+        drawVerticalLine(img, posX, posY + (length / 2), length / 2, thickness_V, col);
+        drawVerticalLine(img, posX + length, posY + length, length / 2, thickness_V, col);
+    }
+    else if (num == 6) {
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + length, length+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + (length / 2), length+(thickness_V), thickness_H, col);
+
+        drawVerticalLine(img, posX, posY + length, length, thickness_V, col);
+        drawVerticalLine(img, posX + length, posY + length, length / 2, thickness_V, col);
+    }
+    else if (num == 7) {
+        drawVerticalLine(img, posX + length, posY + length, length, thickness_V, col);
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+    }
+    else if (num == 8) {
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + length, length, thickness_H, col);
+        drawVerticalLine(img, posX, posY + length, length, thickness_V, col);
+        drawVerticalLine(img, posX + length, posY + length, length, thickness_V, col);
+        drawHorizontalLine(img, posX, posY + (length / 2), length, thickness_H, col);
+    }
+    else if (num == 9) {
+        drawHorizontalLine(img, posX, posY, (length)+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + length, length+(thickness_V), thickness_H, col);
+        drawHorizontalLine(img, posX, posY + (length / 2), length+(thickness_V), thickness_H, col);
+        drawVerticalLine(img, posX + length, posY + (length / 2), length / 2, thickness_V, col);
+        drawVerticalLine(img, posX, posY + (length / 2), length / 2, thickness_V, col);
+        drawVerticalLine(img, posX + length, posY + length, length / 2, thickness_V, col);
+    }
+    else {
+        cout << "Invalid input.\n";
+    }
 }
