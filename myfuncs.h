@@ -11,5 +11,8 @@ bool drawToPicture(const char filename[], Picture &img);
 void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
 void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
 void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int num);
+void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int value);
+//FIX ZEROES!!!!!!!!!!!!!!!!!!!
 
+colour pickTetBlockColour();
 #endif

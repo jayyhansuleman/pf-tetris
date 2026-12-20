@@ -3,6 +3,8 @@
 #include "picture.h"
 #include <iostream>
 #include <fstream>
+#include <cstdlib>
+#include <ctime>
 #include <raylib.h>
 
 using namespace std;
@@ -196,4 +198,33 @@ void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col
         }
         value = value - num;
     }
+}//FIX ZEROES!!!!!!!!!!!!!!!!!!!
+//value leadinng zeroes disappear :(
+
+colour pickTetBlockColour() {
+    int choice;
+    srand(time(0));
+    choice = rand() % 7;
+    if (choice == 0) {
+        return my_lightCyan;
+    }
+    if (choice == 1) {
+        return my_deepBlue;
+    }
+    if (choice == 2) {
+        return my_goldenrod;
+    }
+    if (choice == 3) {
+        return my_lemon;
+    }
+    if (choice == 4) {
+        return my_limeGreen;
+    }
+    if (choice == 5) {
+        return my_violet;
+    }
+    if (choice == 6) {
+        return my_crimson;  
+    }
+    return my_black;
 }

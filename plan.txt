@@ -13,7 +13,6 @@ Hard drop**       -    2 x Distance
 Single line clear -             100
 Double line clear -             300
 Triple line clear -             500
-Tetris line clear -             800
 Back to back      -    0.5 x Tetris
 *Scores are multiplied by the Level
 **Hard drop means immediately down (og position to position at landing (y from lowest point))
