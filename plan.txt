@@ -18,3 +18,38 @@ Back to back      -    0.5 x Tetris
 **Hard drop means immediately down (og position to position at landing (y from lowest point))
 ------------------------------------
 ghost piece (shows where it will land)
+
+
+tetris shapes:
+    I {
+        x
+        x
+        x
+        x
+    }
+    O {
+        x x
+        x x
+    }
+    J {
+          x
+          x
+        x x
+    }
+    L {
+        x
+        x
+        x x
+    }
+    T {
+        x x x
+          x
+    }
+    S {
+          x x
+        x x
+    }
+    Z {
+        x x
+          x x
+    }

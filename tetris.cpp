@@ -14,25 +14,38 @@ Picture img; // Draw everything into this Picture and display() will show it in 
 Picture original_img;
 //bg size 516 × 637
 int main() {
+    int b0 = 0, b1 = 0;
+    int i = 0;
+
     if(!drawToPicture("tetrisbg.bmp",img)) {
         return 1;
     }
     if(!drawToPicture("tetrisbg.bmp",original_img)) {
         return 1;
     }
+    drawBGgrid(img);
+    drawBGgrid(original_img);
     cout << "Q: quit\n";
-    drawNumbers(img, 390, 260, 7, my_deepBlue, 2);
-    drawNumbers(img, 90, 260, 7, my_goldenrod, 1);
-    drawNumbers(img, 190, 260, 7, my_lemon, 0);
-    drawNumbers(img, 290, 260, 7, my_violet, 0);
     while (display(img, 1)) {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-        cout << "{" <<GetMousePosition().x << ", " <<GetMousePosition().y <<"}\n";
-        // BeginDrawing();
-        //     DrawText("jey", 390, 260, 40, DARKGRAY);
-        // EndDrawing();
+        // cout << "{" <<GetMousePosition().x << ", " <<GetMousePosition().y <<"}\n";
+        // if (i == 32) {
+        //     drawBGgrid(img);
+        //     drawTet(img,b0,b1,pickTetBlockColour());
+        //     if (b1 < 19) {
+        //         b1 += 1;
+        //     }
+        //     else {
+        //         b1 = 0;
+        //         b0 += 1;
+        //     }
+        //     i = 0;
+        // }
+        // i += 1;
+        drawBGgrid(img);
+        drawTetShape(img, pickRandomShape());
 
     }
 

@@ -252,3 +252,112 @@ void drawTet(Picture &img, int box0, int box1, colour col) {
     drawVerticalLine(img,xq,yq,l,t,my_black);
     drawVerticalLine(img,xw,yq,l,t,my_black);
 }
+
+void drawBGgrid(Picture &img) {
+    int i = 0;
+    int f = 0;
+    while (i < 10) {
+        f = 0;
+        while (f < 20) {
+            drawTet(img,i,f, my_chartreuse);
+            f += 1;
+        }
+        i += 1;
+    }
+}
+
+colour drawTetShape(Picture &img, const char shape) {
+    colour col = pickTetBlockColour();
+    int pos;
+    int y = 0;
+    srand(time(0));
+    if (shape == 'I') {
+        pos = rand() % 10;
+        y = 3;
+        while (y >= 0) {
+            drawTet(img,pos, y, col);
+            y -= 1;
+        }
+    }
+    else {
+        pos = rand() % 9;
+        if (shape == 'O') {
+            drawTet(img,pos, y,  col);
+            drawTet(img,pos + 1, y,  col);
+            drawTet(img,pos, y + 1,  col);
+            drawTet(img,pos + 1, y + 1,  col);
+        }
+        else if (shape == 'J') {
+            y = 2;
+            drawTet(img,pos, y,  col);
+            while (y >= 0) {
+                drawTet(img,pos + 1, y,  col);
+                y -= 1;
+            }
+        }
+        else if (shape == 'L') {
+            y = 2;
+            drawTet(img,pos + 1, y, col);
+            while (y >= 0) {
+                drawTet(img,pos, y,  col);
+                y -= 1;
+            }
+        }
+        else {
+            pos = rand() % 8;
+            if (shape == 'T') {
+                y = 1;
+                while (y >= 0) {
+                    drawTet(img,pos+1, y,  col);
+                    y -= 1;
+                }
+                drawTet(img,pos, 0,  col);
+                drawTet(img,pos + 2, 0,  col);
+            }
+            else if (shape == 'S') {
+                drawTet(img,pos + 2, y,  col);
+                drawTet(img,pos + 1, y,  col);
+                drawTet(img,pos, y + 1,  col);
+                drawTet(img,pos + 1, y + 1,  col);
+            }
+            else if (shape == 'Z') {
+                drawTet(img,pos, y,  col);
+                drawTet(img,pos + 1, y,  col);
+                drawTet(img,pos + 2, y + 1,  col);
+                drawTet(img,pos + 1, y + 1,  col);
+            }
+            else {
+                cout << "drawTetShape Error: Invalid shape-letter\n";
+            }
+        }
+    }
+    return col;
+}
+
+char pickRandomShape() {
+    int shape;
+    srand(time(0));
+    shape = rand() % 7;
+    if (shape == 0) {
+        return 'I';
+    }
+    if (shape == 1) {
+        return 'O';
+    }
+    if (shape == 2) {
+        return 'J';
+    }
+    if (shape == 3) {
+        return 'L';
+    }
+    if (shape == 4) {
+        return 'T';
+    }
+    if (shape == 5) {
+        return 'S';
+    }
+    if (shape == 6) {
+        return 'Z';
+    }
+    return 0;
+}
