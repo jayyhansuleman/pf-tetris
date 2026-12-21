@@ -16,6 +16,7 @@ inline const colour my_green = {255,0,0};
 inline const colour my_yellow = {255,0,255};
 
 inline const colour my_darkgreen = {100,0,0};
+inline const colour my_chartreuse = {235,177,108};
 
 inline const colour my_lightCyan = { 233, 237, 108 };
 inline const colour my_deepBlue  = {   0, 226,   0 };

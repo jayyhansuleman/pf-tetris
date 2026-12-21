@@ -15,4 +15,5 @@ void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col
 //FIX ZEROES!!!!!!!!!!!!!!!!!!!
 
 colour pickTetBlockColour();
+void drawTet(Picture &img, int box0, int box1, colour col);
 #endif

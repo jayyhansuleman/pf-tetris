@@ -228,3 +228,27 @@ colour pickTetBlockColour() {
     }
     return my_black;
 }
+
+void drawTet(Picture &img, int box0, int box1, colour col) {
+    int firstBlock[]= {26,55};
+    int x = firstBlock[0] + (box0*33);
+    // cout << "x: ";
+    // cin >> x;
+    int xq = x - 3;
+    int y = firstBlock[1] + (box1*33);
+    // cout << "y: ";
+    // cin >> y;
+    int yq = y + 2;
+    int l = 30;
+    int lq = l - 5;
+    int yw = y - lq;
+    int xw = x + lq;
+    int t = 3;
+    drawHorizontalLine(img,x,y,lq,lq,col);
+
+    drawHorizontalLine(img,xq,yq,l,t,my_black);
+    drawHorizontalLine(img,xq,yw,l,t,my_black);
+
+    drawVerticalLine(img,xq,yq,l,t,my_black);
+    drawVerticalLine(img,xw,yq,l,t,my_black);
+}
