@@ -28,6 +28,7 @@ int main() {
     }
     drawBGgrid(img, grid);
     drawBGgrid(original_img, grid);
+    drawTetShape(img, pickRandomShape(), grid, 0,0,0);
     cout << "Q: quit\n";
     while (display(img, fps)) {
         if (is_key_pressed('Q')) {
@@ -35,17 +36,16 @@ int main() {
         }
         // cout << "{" <<GetMousePosition().x << ", " <<GetMousePosition().y <<"}\n";
         if (j == (3*fps)) {
-            drawTetShape(img, pickRandomShape(), grid);
+            drawTetShape(img, pickRandomShape(), grid,1,0,11);
             j = 0;
         }
-        if (i == fps) {
-            TetDown(grid);
-            drawGrid(img, grid);
+        if (i == fps / 2) {
             i = 0;
+            // TetDown(grid);
+            drawGrid(img, grid);
         }
         i += 1;
         j += 1;
-
     }
 
     return 0;
