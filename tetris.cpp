@@ -12,10 +12,13 @@ using namespace std;
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 Picture original_img;
+colour (grid)[10][20] = {};
 //bg size 516 × 637
 int main() {
     int b0 = 0, b1 = 0;
-    int i = 0;
+    int i = 0, j = 0;
+    int normRate = 64;
+    int fps = normRate;
 
     if(!drawToPicture("tetrisbg.bmp",img)) {
         return 1;
@@ -23,29 +26,25 @@ int main() {
     if(!drawToPicture("tetrisbg.bmp",original_img)) {
         return 1;
     }
-    drawBGgrid(img);
-    drawBGgrid(original_img);
+    drawBGgrid(img, grid);
+    drawBGgrid(original_img, grid);
     cout << "Q: quit\n";
-    while (display(img, 1)) {
+    while (display(img, fps)) {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
         // cout << "{" <<GetMousePosition().x << ", " <<GetMousePosition().y <<"}\n";
-        // if (i == 32) {
-        //     drawBGgrid(img);
-        //     drawTet(img,b0,b1,pickTetBlockColour());
-        //     if (b1 < 19) {
-        //         b1 += 1;
-        //     }
-        //     else {
-        //         b1 = 0;
-        //         b0 += 1;
-        //     }
-        //     i = 0;
-        // }
-        // i += 1;
-        drawBGgrid(img);
-        drawTetShape(img, pickRandomShape());
+        if (j == (3*fps)) {
+            drawTetShape(img, pickRandomShape(), grid);
+            j = 0;
+        }
+        if (i == fps) {
+            TetDown(grid);
+            drawGrid(img, grid);
+            i = 0;
+        }
+        i += 1;
+        j += 1;
 
     }
 

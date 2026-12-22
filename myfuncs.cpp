@@ -229,7 +229,7 @@ colour pickTetBlockColour() {
     return my_black;
 }
 
-void drawTet(Picture &img, int box0, int box1, colour col) {
+void drawTet(Picture &img, int box0, int box1, colour col, colour (&grid)[10][20]) {
     int firstBlock[]= {26,55};
     int x = firstBlock[0] + (box0*33);
     // cout << "x: ";
@@ -251,22 +251,25 @@ void drawTet(Picture &img, int box0, int box1, colour col) {
 
     drawVerticalLine(img,xq,yq,l,t,my_black);
     drawVerticalLine(img,xw,yq,l,t,my_black);
+
+
+    grid[box0][box1] = col;
 }
 
-void drawBGgrid(Picture &img) {
+void drawBGgrid(Picture &img, colour (&grid)[10][20]) {
     int i = 0;
     int f = 0;
     while (i < 10) {
         f = 0;
         while (f < 20) {
-            drawTet(img,i,f, my_chartreuse);
+            drawTet(img,i,f, my_chartreuse, grid);
             f += 1;
         }
         i += 1;
     }
 }
 
-colour drawTetShape(Picture &img, const char shape) {
+colour drawTetShape(Picture &img, const char shape, colour (&grid)[10][20]) {
     colour col = pickTetBlockColour();
     int pos;
     int y = 0;
@@ -275,31 +278,31 @@ colour drawTetShape(Picture &img, const char shape) {
         pos = rand() % 10;
         y = 3;
         while (y >= 0) {
-            drawTet(img,pos, y, col);
+            drawTet(img,pos, y, col, grid);
             y -= 1;
         }
     }
     else {
         pos = rand() % 9;
         if (shape == 'O') {
-            drawTet(img,pos, y,  col);
-            drawTet(img,pos + 1, y,  col);
-            drawTet(img,pos, y + 1,  col);
-            drawTet(img,pos + 1, y + 1,  col);
+            drawTet(img,pos, y,  col,grid);
+            drawTet(img,pos + 1, y,  col,grid);
+            drawTet(img,pos, y + 1,  col,grid);
+            drawTet(img,pos + 1, y + 1,  col,grid);
         }
         else if (shape == 'J') {
             y = 2;
-            drawTet(img,pos, y,  col);
+            drawTet(img,pos, y,  col,grid);
             while (y >= 0) {
-                drawTet(img,pos + 1, y,  col);
+                drawTet(img,pos + 1, y,  col,grid);
                 y -= 1;
             }
         }
         else if (shape == 'L') {
             y = 2;
-            drawTet(img,pos + 1, y, col);
+            drawTet(img,pos + 1, y, col,grid);
             while (y >= 0) {
-                drawTet(img,pos, y,  col);
+                drawTet(img,pos, y,  col,grid);
                 y -= 1;
             }
         }
@@ -308,23 +311,23 @@ colour drawTetShape(Picture &img, const char shape) {
             if (shape == 'T') {
                 y = 1;
                 while (y >= 0) {
-                    drawTet(img,pos+1, y,  col);
+                    drawTet(img,pos+1, y,  col,grid);
                     y -= 1;
                 }
-                drawTet(img,pos, 0,  col);
-                drawTet(img,pos + 2, 0,  col);
+                drawTet(img,pos, 0,  col,grid);
+                drawTet(img,pos + 2, 0,  col,grid);
             }
             else if (shape == 'S') {
-                drawTet(img,pos + 2, y,  col);
-                drawTet(img,pos + 1, y,  col);
-                drawTet(img,pos, y + 1,  col);
-                drawTet(img,pos + 1, y + 1,  col);
+                drawTet(img,pos + 2, y,  col,grid);
+                drawTet(img,pos + 1, y,  col,grid);
+                drawTet(img,pos, y + 1,  col,grid);
+                drawTet(img,pos + 1, y + 1,  col,grid);
             }
             else if (shape == 'Z') {
-                drawTet(img,pos, y,  col);
-                drawTet(img,pos + 1, y,  col);
-                drawTet(img,pos + 2, y + 1,  col);
-                drawTet(img,pos + 1, y + 1,  col);
+                drawTet(img,pos, y,  col,grid);
+                drawTet(img,pos + 1, y,  col,grid);
+                drawTet(img,pos + 2, y + 1,  col,grid);
+                drawTet(img,pos + 1, y + 1,  col,grid);
             }
             else {
                 cout << "drawTetShape Error: Invalid shape-letter\n";
@@ -360,4 +363,43 @@ char pickRandomShape() {
         return 'Z';
     }
     return 0;
+}
+
+void drawGrid(Picture &img, colour (&grid)[10][20]) {
+    int i = 0;
+    int f = 0;
+    while (i < 10) {
+        f = 0;
+        while (f < 20) {
+            drawTet(img,i,f, grid[i][f], grid);
+            f += 1;
+        }
+        i += 1;
+    }
+}
+
+bool TetDown(colour (&grid)[10][20]) {
+    int x = 0, y = 0;
+    bool didAnyFall = false;
+    while (x < 10) {
+        while (y < 19) {
+            if (!(grid[x][y].b == my_chartreuse.b && grid[x][y].g == my_chartreuse.g && grid[x][y].r == my_chartreuse.r)) {
+                if (grid[x][y+1].b == my_chartreuse.b && grid[x][y+1].g == my_chartreuse.g && grid[x][y+1].r == my_chartreuse.r) {
+                    grid[x][y].b = grid[x][y+1].b;
+                    grid[x][y].g = grid[x][y+1].g;
+                    grid[x][y].r = grid[x][y+1].r;
+
+                    grid[x][y].b = my_chartreuse.b; 
+                    grid[x][y].g = my_chartreuse.g;
+                    grid[x][y].r = my_chartreuse.r;
+
+                    didAnyFall = true;
+                }
+            }
+            y += 1;
+        }
+        y = 0;
+        x += 1;
+    }
+    return didAnyFall;
 }

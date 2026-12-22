@@ -15,8 +15,11 @@ void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col
 //FIX ZEROES!!!!!!!!!!!!!!!!!!!
 
 colour pickTetBlockColour();
-void drawTet(Picture &img, int box0, int box1, colour col);
-void drawBGgrid(Picture &img);
-colour drawTetShape(Picture &img, const char shape);
+void drawTet(Picture &img, int box0, int box1, colour col, colour (&grid)[10][20]);
+void drawBGgrid(Picture &img, colour (&grid)[10][20]);
+colour drawTetShape(Picture &img, const char shape, colour (&grid)[10][20]);
 char pickRandomShape();
+
+void drawGrid(Picture &img, colour (&grid)[10][20]);
+bool TetDown(colour (&grid)[10][20]);
 #endif
