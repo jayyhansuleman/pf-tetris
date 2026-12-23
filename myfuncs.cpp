@@ -434,7 +434,386 @@ void TetShapeDown(Picture &img, colour (&grid)[10][20], const char shape, int po
     drawTetShape(img, shape, grid, 1, posX, posY);
 }
 
-colour drawTetShape(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
-    
-    return my_chartreuse;
+shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
+    if (shape.shape == 'I') {
+        /*
+        01.I {
+                x
+                x
+                x
+                x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 3,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 3;
+    }
+    else if (shape.shape == 'A') {
+        /*
+        02.A {
+            x x x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 3,shape.pos.y,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 4;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y;
+        shape.bot_pos[2].x = shape.pos.x + 2;
+        shape.bot_pos[2].y = shape.pos.y;
+        shape.bot_pos[3].x = shape.pos.x + 3;
+        shape.bot_pos[3].y = shape.pos.y;
+    }
+    else if (shape.shape == 'O') {
+        /*
+        03.O {
+            x x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 2;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'J') {
+        /*
+        04.J {
+              x
+              x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 2;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 2;
+    }
+    else if (shape.shape == 'B') {
+        /*
+        05.B {
+            x
+            x x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 3;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 1;
+        shape.bot_pos[2].x = shape.pos.x + 2;
+        shape.bot_pos[2].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'C') {
+        /*
+        06.C {
+            x x
+            x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y  + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+    }
+    else if (shape.shape == 'D') {
+        /*
+        07.D {
+            x x x
+                x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x + 2;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'L') {
+        /*
+        08.L {
+            x
+            x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 2;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 2;
+    }
+    else if (shape.shape == 'E') {
+        /*
+        09.E {
+            x x x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'F') {
+        /*
+        10.F {
+            x x
+              x
+              x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x + 1;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+    }
+    else if  (shape.shape == 'G') {
+        /*
+        11.G {
+                x
+            x x x
+        }
+        */
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 3;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 1;
+        shape.bot_pos[2].x = shape.pos.x + 2;
+        shape.bot_pos[2].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'T') {
+        /*
+        12.T {
+            x x x
+              x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x + 1;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'H') {
+        /*
+        13.H {
+              x
+            x x
+              x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x + 1;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+    }
+    else if (shape.shape == 'K') {
+        /*
+        14.K {
+              x
+            x x x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 3;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 1;
+        shape.bot_pos[2].x = shape.pos.x + 2;
+        shape.bot_pos[2].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'M') {
+        /*
+        15.M {
+            x
+            x x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+    }
+    else if (shape.shape == 'Z') {
+        /*
+        16.Z {
+            x x
+              x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 2;
+        shape.bot_pos[0].x = shape.pos.x + 1;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x + 2;
+        shape.bot_pos[1].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'N') {
+        /*
+        17.N {
+              x
+            x x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+
+        
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+    }
+    else if (shape.shape == 'S') {
+        /*
+        18.S {
+              x x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+
+        
+        
+        shape.bot_points = 2;
+        shape.bot_pos[0].x = shape.pos.x;
+        shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 1;
+    }
+    else if (shape.shape == 'P') {
+        /*
+        19.P {
+            x
+            x x
+              x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+
+
+        shape.bot_points = 1;
+        shape.bot_pos[0].x = shape.pos.x + 1;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+    }
+
+
+    return shape;
 }

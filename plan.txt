@@ -21,35 +21,88 @@ ghost piece (shows where it will land)
 
 
 tetris shapes:
-    I {
+    01.I {
         x
         x
         x
         x
     }
-    O {
+    02.A {
+        x x x x
+    }
+    03.O {
         x x
         x x
     }
-    J {
+    04.J {
           x
           x
         x x
     }
-    L {
+    05.B {
+        x
+        x x x
+    }
+    06.C {
+        x x
+        x
+        x
+    }
+    07.D {
+        x x x
+            x
+    }
+    08.L {
         x
         x
         x x
     }
-    T {
+    09.E {
+        x x x
+        x
+    }
+    10.F {
+        x x
+          x
+          x
+    }
+    11.G {
+            x
+        x x x
+    }
+    12.T {
         x x x
           x
     }
-    S {
+    13.H {
+          x
+        x x
+          x
+    }
+    14.K {
+          x
+        x x x
+    }
+    15.M {
+        x
+        x x
+        x
+    }
+    16.Z {
+        x x
+          x x
+    }
+    17.N {
+          x
+        x x
+        x
+    }
+    18.S {
           x x
         x x
     }
-    Z {
+    19.P {
+        x
         x x
-          x x
+          x
     }

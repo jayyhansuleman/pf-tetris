@@ -12,11 +12,11 @@ struct coord {
 };
 
 struct shape_STR {
-    const char shape;
-    coord pos;
-    colour shape_col;
-    int bot_points;
-    coord bot_pos[][1];
+    const char shape; // letter identifier of shape
+    coord pos; //current position of shape
+    colour shape_col; //shape colour
+    int bot_points; //how many bottom points?
+    coord bot_pos[]; //positions of bottom points
 };
 
 bool drawToPicture(const char filename[], Picture &img);
@@ -29,7 +29,7 @@ void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col
 colour pickTetBlockColour();
 void drawTet(Picture &img, int box0, int box1, colour col, colour (&grid)[10][20]);
 void drawBGgrid(Picture &img, colour (&grid)[10][20]);
-colour drawTetShape(Picture &img, const char shape, colour (&grid)[10][20], int mode, int posX, int posY);
+shape_STR drawTetShape(Picture &img, const char shape, colour (&grid)[10][20], int mode, int posX, int posY);
 char pickRandomShape();
 
 void drawGrid(Picture &img, colour (&grid)[10][20]);
