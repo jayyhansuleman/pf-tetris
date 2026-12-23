@@ -269,118 +269,40 @@ void drawBGgrid(Picture &img, colour (&grid)[10][20]) {
     }
 }
 
-// colour drawTetShape(Picture &img, const char shape, colour (&grid)[10][20], int mode, int posX, int posY) {
-//     int n;
-//     int pos;
-//     colour col;
-//     if (mode == 0) {
-//         col = pickTetBlockColour();
-//         n = 0;
-//     }
-//     else {
-//         col = my_chartreuse;
-//         n = posY;
-//         pos = posX;
-//         cout << "Mode 1\n" << posY << " " << posX <<"\n";
-//     }
-//     int y = n;
-//     srand(time(0));
-//     if (shape == 'I') {
-//         if (mode == 0) {
-//             pos = rand() % 10;
-//         }
-//         y = n + 3;
-//         while (y >= n) {
-//             drawTet(img,pos, y, col, grid);
-//             y -= 1;
-//         }
-//     }
-//     else {
-//         if (mode == 0) {
-//             pos = rand() % 9;
-//         }
-//         if (shape == 'O') {
-//             drawTet(img,pos, y,  col,grid);
-//             drawTet(img,pos + 1, y,  col,grid);
-//             drawTet(img,pos, y + 1,  col,grid);
-//             drawTet(img,pos + 1, y + 1,  col,grid);
-//         }
-//         else if (shape == 'J') {
-//             y = 2+ n;
-//             drawTet(img,pos, y,  col,grid);
-//             while (y >= n) {
-//                 drawTet(img,pos + 1, y,  col,grid);
-//                 y -= 1;
-//             }
-//         }
-//         else if (shape == 'L') {
-//             y = 2+n;
-//             drawTet(img,pos + 1, y, col,grid);
-//             while (y >= n) {
-//                 drawTet(img,pos, y,  col,grid);
-//                 y -= 1;
-//             }
-//         }
-//         else {
-//             if (mode == 0) {
-//                 pos = rand() % 8;
-//             }
-//             if (shape == 'T') {
-//                 y = 1+n;
-//                 while (y >= n) {
-//                     drawTet(img,pos+1, y,  col,grid);
-//                     y -= 1;
-//                 }
-//                 drawTet(img,pos, n,  col,grid);
-//                 drawTet(img,pos + 2, n,  col,grid);
-//             }
-//             else if (shape == 'S') {
-//                 drawTet(img,pos + 2, y,  col,grid);
-//                 drawTet(img,pos + 1, y,  col,grid);
-//                 drawTet(img,pos, y + 1,  col,grid);
-//                 drawTet(img,pos + 1, y + 1,  col,grid);
-//             }
-//             else if (shape == 'Z') {
-//                 drawTet(img,pos, y,  col,grid);
-//                 drawTet(img,pos + 1, y,  col,grid);
-//                 drawTet(img,pos + 2, y + 1,  col,grid);
-//                 drawTet(img,pos + 1, y + 1,  col,grid);
-//             }
-//             else {
-//                 cout << "drawTetShape Error: Invalid shape-letter\n";
-//             }
-//         }
-//     }
-//     return col;
-// }
-
-char pickRandomShape() {
+void pickRandomShape(shape_STR &sha) {
     int shape;
     srand(time(0));
     shape = rand() % 7;
     if (shape == 0) {
-        return 'I';
+        sha.shape = 'I';
     }
     if (shape == 1) {
-        return 'O';
+        sha.shape = 'O';
     }
     if (shape == 2) {
-        return 'J';
+        sha.shape = 'J';
     }
     if (shape == 3) {
-        return 'L';
+        sha.shape = 'L';
     }
     if (shape == 4) {
-        return 'T';
+        sha.shape = 'T';
     }
     if (shape == 5) {
-        return 'S';
+        sha.shape = 'S';
     }
     if (shape == 6) {
-        return 'Z';
+        sha.shape = 'Z';
     }
-    return 0;
 }
+void pickRandomPos(shape_STR &shape) {
+    srand(time(0));
+    shape.pos.y = 0;
+    int w;
+    w = 10 - shape.width;
+    shape.pos.x = rand() % w;
+}
+
 
 void drawGrid(Picture &img, colour (&grid)[10][20]) {
     int i = 0;
@@ -430,11 +352,7 @@ bool TetDown(colour (&grid)[10][20]) {
     return didAnyFall;
 }
 
-void TetShapeDown(Picture &img, colour (&grid)[10][20], const char shape, int posX, int posY) {
-    drawTetShape(img, shape, grid, 1, posX, posY);
-}
-
-shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
+void shapeDeets(shape_STR &shape) {
     if (shape.shape == 'I') {
         /*
         01.I {
@@ -444,14 +362,10 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
                 x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 3,shape.shape_col,grid);
-
-        
-
         shape.bot_points = 1;
+        shape.depth = 4;
+        shape.width = 1;
+
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 3;
     }
@@ -461,14 +375,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x x x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 3,shape.pos.y,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 4;
+        shape.depth = 1;
+        shape.width = 4;
+
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -485,14 +396,10 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-
-        
-
         shape.bot_points = 2;
+        shape.depth = 2;
+        shape.width = 2;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -506,14 +413,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x
         }
         */
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 2;
+        shape.depth = 3;
+        shape.width = 2;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -526,14 +430,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 3;
+        shape.depth = 2;
+        shape.width = 3;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -549,14 +450,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y  + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 1;
+        shape.depth = 3;
+        shape.width = 2;
+
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
     }
@@ -567,14 +465,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
                 x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 1;
+        shape.depth = 2;
+        shape.width = 3;
+        
         shape.bot_pos[0].x = shape.pos.x + 2;
         shape.bot_pos[0].y = shape.pos.y + 1;
     }
@@ -586,14 +481,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 2;
+        shape.depth = 3;
+        shape.width = 2;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -606,14 +498,10 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-
-        
-
         shape.bot_points = 1;
+        shape.depth = 2;
+        shape.width = 3;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 1;
     }
@@ -625,14 +513,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
               x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 1;
+        shape.depth = 3;
+        shape.width = 2;
+
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 2;
     }
@@ -643,14 +528,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x x
         }
         */
-        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 3;
+        shape.depth = 2;
+        shape.width = 3;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -665,14 +547,10 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
               x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-
-        
-
         shape.bot_points = 1;
+        shape.depth = 2;
+        shape.width = 3;
+
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 1;
     }
@@ -684,14 +562,10 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
               x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
-
-        
-
         shape.bot_points = 1;
+        shape.depth = 3;
+        shape.width = 2;
+        
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 2;
     }
@@ -702,14 +576,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x x
         }
         */
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 3;
+        shape.depth = 2;
+        shape.width = 3;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -725,14 +596,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 1;
+        shape.depth = 3;
+        shape.width = 2;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
     }
@@ -743,14 +611,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
               x x
         }
         */
-        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 2;
+        shape.depth = 2;
+        shape.width = 3;
+        
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 2;
@@ -764,14 +629,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x
         }
         */
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
-
-        
 
         shape.bot_points = 1;
+        shape.depth = 3;
+        shape.width = 2;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
     }
@@ -782,14 +644,11 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
             x x
         }
         */
-        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
-        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
-        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
-
-        
         
         shape.bot_points = 2;
+        shape.depth = 2;
+        shape.width = 3;
+        
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 1;
@@ -803,17 +662,291 @@ shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
               x
         }
         */
+
+        shape.bot_points = 1;
+        shape.depth = 3;
+        shape.width = 2;
+
+        shape.bot_pos[0].x = shape.pos.x + 1;
+        shape.bot_pos[0].y = shape.pos.y + 2;
+    }
+}
+
+shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
+    if (shape.shape == 'I') {
+        /*
+        01.I {
+                x
+                x
+                x
+                x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 3,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'A') {
+        /*
+        02.A {
+            x x x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 3,shape.pos.y,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'O') {
+        /*
+        03.O {
+            x x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'J') {
+        /*
+        04.J {
+              x
+              x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'B') {
+        /*
+        05.B {
+            x
+            x x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'C') {
+        /*
+        06.C {
+            x x
+            x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y  + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'D') {
+        /*
+        07.D {
+            x x x
+                x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'L') {
+        /*
+        08.L {
+            x
+            x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'E') {
+        /*
+        09.E {
+            x x x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'F') {
+        /*
+        10.F {
+            x x
+              x
+              x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+    }
+    else if  (shape.shape == 'G') {
+        /*
+        11.G {
+                x
+            x x x
+        }
+        */
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'T') {
+        /*
+        12.T {
+            x x x
+              x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'H') {
+        /*
+        13.H {
+              x
+            x x
+              x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'K') {
+        /*
+        14.K {
+              x
+            x x x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'M') {
+        /*
+        15.M {
+            x
+            x x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+    }   
+    else if (shape.shape == 'Z') {
+        /*
+        16.Z {
+            x x
+              x x
+        }
+        */
+        drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'N') {
+        /*
+        17.N {
+              x
+            x x
+            x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 2,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'S') {
+        /*
+        18.S {
+              x x
+            x x
+        }
+        */
+        drawTet(img,shape.pos.x + 1,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 2,shape.pos.y,shape.shape_col,grid);
+        drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
+        drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
+    }
+    else if (shape.shape == 'P') {
+        /*
+        19.P {
+            x
+            x x
+              x
+        }
+        */
         drawTet(img,shape.pos.x,shape.pos.y,shape.shape_col,grid);
         drawTet(img,shape.pos.x,shape.pos.y + 1,shape.shape_col,grid);
         drawTet(img,shape.pos.x + 1,shape.pos.y + 1,shape.shape_col,grid);
         drawTet(img,shape.pos.x + 1,shape.pos.y + 2,shape.shape_col,grid);
-
-
-        shape.bot_points = 1;
-        shape.bot_pos[0].x = shape.pos.x + 1;
-        shape.bot_pos[0].y = shape.pos.y + 2;
     }
 
-
     return shape;
+}
+
+shape_STR generateNextShape(Picture &img, colour (&grid)[10][20]) {
+    shape_STR next;
+    pickRandomShape(next);
+    next.pos = {13,16};
+    next.shape_col = pickTetBlockColour();
+    shapeDeets(next);
+
+    drawTetShapes(img, next, grid);
+
+    pickRandomPos(next);
+    shapeDeets(next);
+    return next;
+}
+
+bool TetShapeDown(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
+    int i = 0;
+    bool clear = true;
+    while (i < shape.bot_points) {
+        if (!(grid[shape.bot_pos[i].x][shape.bot_pos[i].y + 1].g == my_chartreuse.g
+            && grid[shape.bot_pos[i].x][shape.bot_pos[i].y + 1].b == my_chartreuse.b
+            && grid[shape.bot_pos[i].x][shape.bot_pos[i].y + 1].r == my_chartreuse.r)) 
+            {
+                clear = false;
+            }
+        i += 1;
+    }
+    if (clear) {
+        shape_STR clear = shape;
+        clear.shape_col = my_chartreuse;
+        drawTetShapes(img, clear, grid);
+        shape.pos.y += 1;
+        shapeDeets(shape);
+        drawTetShapes(img, shape, grid);
+    }
+    return clear;
 }

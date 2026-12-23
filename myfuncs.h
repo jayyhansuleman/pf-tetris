@@ -12,16 +12,20 @@ struct coord {
 };
 
 struct shape_STR {
-    const char shape; // letter identifier of shape
+    char shape; // letter identifier of shape
     coord pos; //current position of shape
     colour shape_col; //shape colour
     int bot_points; //how many bottom points?
-    coord bot_pos[]; //positions of bottom points
+    coord bot_pos[4] = {}; //positions of bottom points
+    int width; // x-wise length
+    int depth; // y-wise length
 };
 
 bool drawToPicture(const char filename[], Picture &img);
+
 void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
 void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
+
 void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int num);
 void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int value);
 //FIX ZEROES!!!!!!!!!!!!!!!!!!!
@@ -29,9 +33,16 @@ void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col
 colour pickTetBlockColour();
 void drawTet(Picture &img, int box0, int box1, colour col, colour (&grid)[10][20]);
 void drawBGgrid(Picture &img, colour (&grid)[10][20]);
-shape_STR drawTetShape(Picture &img, const char shape, colour (&grid)[10][20], int mode, int posX, int posY);
-char pickRandomShape();
+
+void pickRandomShape(shape_STR &sha);
+void pickRandomPos(shape_STR &shape);
 
 void drawGrid(Picture &img, colour (&grid)[10][20]);
 bool TetDown(colour (&grid)[10][20]);
+
+void shapeDeets(shape_STR &shape);
+shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]);
+shape_STR generateNextShape(Picture &img, colour (&grid)[10][20]);
+bool TetShapeDown(Picture &img, colour (&grid)[10][20], shape_STR &shape);
+
 #endif

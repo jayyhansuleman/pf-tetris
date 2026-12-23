@@ -16,9 +16,10 @@ colour (grid)[10][20] = {};
 //bg size 516 × 637
 int main() {
     int b0 = 0, b1 = 0;
-    int i = 0, j = 0;
+    int i = 0, j = 0, k = 0;
     int normRate = 64;
     int fps = normRate;
+    
 
     if(!drawToPicture("tetrisbg.bmp",img)) {
         return 1;
@@ -28,20 +29,24 @@ int main() {
     }
     drawBGgrid(img, grid);
     drawBGgrid(original_img, grid);
-    drawTetShape(img, pickRandomShape(), grid, 0,0,0);
+    shape_STR current = generateNextShape(img, grid);
     cout << "Q: quit\n";
     while (display(img, fps)) {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-        // cout << "{" <<GetMousePosition().x << ", " <<GetMousePosition().y <<"}\n";
-        if (j == (3*fps)) {
-            drawTetShape(img, pickRandomShape(), grid,1,0,11);
+        if (k == 16) {
+            k = 0;
+            current = generateNextShape(img, grid);
+        }
+        if (j == (fps)) {
             j = 0;
+            TetShapeDown(img, grid, current);
+            k += 1;
         }
         if (i == fps / 2) {
             i = 0;
-            // TetDown(grid);
+            drawTetShapes(img, current, grid);
             drawGrid(img, grid);
         }
         i += 1;
