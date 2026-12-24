@@ -7,6 +7,7 @@
 #include <iostream>
 #include <raylib.h>
 #include <ctime>
+#include <fstream>
 using namespace std;
 
 
@@ -24,6 +25,15 @@ int main() {
     int score = 0;
     bool gameover = false;
     
+    int highscore = 0;
+    //----------------------------------------------------------
+    ifstream fin("TetrisHighscore.txt");
+    fin >> highscore;
+    fin.close();
+    //----------------------------------------------------------
+
+
+
 
     if(!drawToPicture("tetrisbg.bmp",img)) {
         return 1;
@@ -41,6 +51,15 @@ int main() {
     cout << "Q: quit\n";
     while (display(img, fps)) {
         if (is_key_down('Q')) {
+            //----------------------------------------------------------
+            if (score > highscore) {
+                highscore = score;
+            }
+            ofstream fout("TetrisHighscore.txt");
+            fout << highscore;
+            fout.close();
+            //----------------------------------------------------------
+
             close_display();   // display() returns false next time, so the loop ends
         }
         if (is_key_pressed(262)) {
