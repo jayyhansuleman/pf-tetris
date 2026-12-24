@@ -47,6 +47,10 @@ int main() {
         if (is_key_pressed(263)) {
             GoLeft(img,grid,current); //left arrow
         }
+        if (is_key_pressed(265)) {
+            rotateTet(img, grid, current); //up arrow
+            cout << "Rotate\n";
+        }
         if (k == 1) {
             k = 0;
             next = generateNextShape(img, grid);
@@ -59,6 +63,7 @@ int main() {
                 if (!genShapeSpace(grid, current)) {
                     j = fps;
                     k = fps;
+                    cout << "Game over\n";
                 }
                 k += 1;
             }

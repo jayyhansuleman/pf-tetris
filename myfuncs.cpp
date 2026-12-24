@@ -968,17 +968,26 @@ void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
     rot.shape_col = shape.shape_col;
     shapeDeets(rot);
     while (i < 4) {
-        if (grid[rot.All_pos[i].x][rot.All_pos[i].y].g == my_chartreuse.g && 
+        if (!(grid[rot.All_pos[i].x][rot.All_pos[i].y].g == my_chartreuse.g && 
         grid[rot.All_pos[i].x][rot.All_pos[i].y].b == my_chartreuse.b && 
-        grid[rot.All_pos[i].x][rot.All_pos[i].y].r == my_chartreuse.r) {
+        grid[rot.All_pos[i].x][rot.All_pos[i].y].r == my_chartreuse.r)) {
             clear = false;
         }
         i += 1;
     }
-    if (clear == false) {
-        drawTetShapes(img, shape, grid);
+    i = 0;
+    while (i < 4) {
+        if (rot.All_pos[i].x > 9 || rot.All_pos[i].x < 0) {
+            clear = false;
+        }
+        if (rot.All_pos[i].y > 19 || rot.All_pos[i].y < 0) {
+            clear = false;
+        }
+        i += 1;
     }
-    else {
-        drawTetShapes(img, rot, grid);
+    if (clear == true) {
+        shape = rot;
     }
+    drawTetShapes(img, rot, grid);
+    
 }
