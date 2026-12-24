@@ -4,10 +4,10 @@
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
-#include <ctime>
 #include <raylib.h>
 
 using namespace std;
+
 
 int g = 1, b = 2, r = 0;
 
@@ -203,7 +203,6 @@ void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col
 
 colour pickTetBlockColour() {
     int choice;
-    srand(time(0));
     choice = rand() % 7;
     if (choice == 0) {
         return my_lightCyan;
@@ -271,7 +270,6 @@ void drawBGgrid(Picture &img, colour (&grid)[10][20]) {
 
 void pickRandomShape(shape_STR &sha) {
     int shape;
-    srand(time(0));
     shape = rand() % 7;
     if (shape == 0) {
         sha.shape = 'I';
@@ -296,7 +294,6 @@ void pickRandomShape(shape_STR &sha) {
     }
 }
 void pickRandomPos(shape_STR &shape) {
-    srand(time(0));
     shape.pos.y = 0;
     int w;
     w = 10 - shape.width;
@@ -451,12 +448,14 @@ void shapeDeets(shape_STR &shape) {
         }
         */
 
-        shape.bot_points = 1;
+        shape.bot_points = 2;
         shape.depth = 3;
         shape.width = 2;
 
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y;
     }
     else if (shape.shape == 'D') {
         /*
@@ -466,12 +465,16 @@ void shapeDeets(shape_STR &shape) {
         }
         */
 
-        shape.bot_points = 1;
+        shape.bot_points = 3;
         shape.depth = 2;
         shape.width = 3;
         
         shape.bot_pos[0].x = shape.pos.x + 2;
         shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x;
+        shape.bot_pos[1].y = shape.pos.y;
+        shape.bot_pos[2].x = shape.pos.x + 1;
+        shape.bot_pos[2].y = shape.pos.y;
     }
     else if (shape.shape == 'L') {
         /*
@@ -498,12 +501,16 @@ void shapeDeets(shape_STR &shape) {
             x
         }
         */
-        shape.bot_points = 1;
+        shape.bot_points = 3;
         shape.depth = 2;
         shape.width = 3;
         
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x + 2;
+        shape.bot_pos[1].y = shape.pos.y;
+        shape.bot_pos[2].x = shape.pos.x + 1;
+        shape.bot_pos[2].y = shape.pos.y;
     }
     else if (shape.shape == 'F') {
         /*
@@ -514,12 +521,14 @@ void shapeDeets(shape_STR &shape) {
         }
         */
 
-        shape.bot_points = 1;
+        shape.bot_points = 2;
         shape.depth = 3;
         shape.width = 2;
 
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x;
+        shape.bot_pos[1].y = shape.pos.y;
     }
     else if  (shape.shape == 'G') {
         /*
@@ -547,12 +556,16 @@ void shapeDeets(shape_STR &shape) {
               x
         }
         */
-        shape.bot_points = 1;
+        shape.bot_points = 3;
         shape.depth = 2;
         shape.width = 3;
 
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 1;
+        shape.bot_pos[1].x = shape.pos.x;
+        shape.bot_pos[1].y = shape.pos.y;
+        shape.bot_pos[2].x = shape.pos.x + 2;
+        shape.bot_pos[2].y = shape.pos.y;
     }
     else if (shape.shape == 'H') {
         /*
@@ -562,12 +575,14 @@ void shapeDeets(shape_STR &shape) {
               x
         }
         */
-        shape.bot_points = 1;
+        shape.bot_points = 2;
         shape.depth = 3;
         shape.width = 2;
         
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x;
+        shape.bot_pos[1].y = shape.pos.y + 1;
     }
     else if (shape.shape == 'K') {
         /*
@@ -597,12 +612,14 @@ void shapeDeets(shape_STR &shape) {
         }
         */
 
-        shape.bot_points = 1;
+        shape.bot_points = 2;
         shape.depth = 3;
         shape.width = 2;
         
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 1;
     }
     else if (shape.shape == 'Z') {
         /*
@@ -612,7 +629,7 @@ void shapeDeets(shape_STR &shape) {
         }
         */
 
-        shape.bot_points = 2;
+        shape.bot_points = 3;
         shape.depth = 2;
         shape.width = 3;
         
@@ -620,6 +637,8 @@ void shapeDeets(shape_STR &shape) {
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 2;
         shape.bot_pos[1].y = shape.pos.y + 1;
+        shape.bot_pos[2].x = shape.pos.x;
+        shape.bot_pos[2].y = shape.pos.y;
     }
     else if (shape.shape == 'N') {
         /*
@@ -630,12 +649,14 @@ void shapeDeets(shape_STR &shape) {
         }
         */
 
-        shape.bot_points = 1;
+        shape.bot_points = 2;
         shape.depth = 3;
         shape.width = 2;
         
         shape.bot_pos[0].x = shape.pos.x;
         shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x + 1;
+        shape.bot_pos[1].y = shape.pos.y + 1;
     }
     else if (shape.shape == 'S') {
         /*
@@ -645,7 +666,7 @@ void shapeDeets(shape_STR &shape) {
         }
         */
         
-        shape.bot_points = 2;
+        shape.bot_points = 3;
         shape.depth = 2;
         shape.width = 3;
         
@@ -653,6 +674,8 @@ void shapeDeets(shape_STR &shape) {
         shape.bot_pos[0].y = shape.pos.y + 1;
         shape.bot_pos[1].x = shape.pos.x + 1;
         shape.bot_pos[1].y = shape.pos.y + 1;
+        shape.bot_pos[2].x = shape.pos.x + 2;
+        shape.bot_pos[2].y = shape.pos.y;
     }
     else if (shape.shape == 'P') {
         /*
@@ -663,12 +686,14 @@ void shapeDeets(shape_STR &shape) {
         }
         */
 
-        shape.bot_points = 1;
+        shape.bot_points = 2;
         shape.depth = 3;
         shape.width = 2;
 
         shape.bot_pos[0].x = shape.pos.x + 1;
         shape.bot_pos[0].y = shape.pos.y + 2;
+        shape.bot_pos[1].x = shape.pos.x;
+        shape.bot_pos[1].y = shape.pos.y + 1;
     }
 }
 
@@ -927,6 +952,20 @@ shape_STR generateNextShape(Picture &img, colour (&grid)[10][20]) {
     shapeDeets(next);
     return next;
 }
+bool genShapeSpace(colour (&grid)[10][20], shape_STR next) {
+    bool clear = true;
+    int i = 0;
+    while (i < next.bot_points) {
+        if (grid[next.bot_pos[i].x][next.bot_pos[i].y].g != my_chartreuse.g || 
+            grid[next.bot_pos[i].x][next.bot_pos[i].y].b != my_chartreuse.b || 
+            grid[next.bot_pos[i].x][next.bot_pos[i].y].r != my_chartreuse.r) {
+                //the pos is NOT EQUAL TO CHARTREUSE so
+                clear = false;
+            }
+        i += 1;
+    }
+    return clear;
+}
 
 bool TetShapeDown(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
     int i = 0;
@@ -940,13 +979,61 @@ bool TetShapeDown(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
             }
         i += 1;
     }
+    if (shape.bot_pos[0].y > 18) {
+        clear = false;
+    }
     if (clear) {
-        shape_STR clear = shape;
-        clear.shape_col = my_chartreuse;
-        drawTetShapes(img, clear, grid);
+        shape_STR clar = shape;
+        clar.shape_col = my_chartreuse;
+        drawTetShapes(img, clar, grid);
         shape.pos.y += 1;
         shapeDeets(shape);
         drawTetShapes(img, shape, grid);
     }
     return clear;
+}
+
+void GoRight(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
+    if (shape.pos.x + shape.width <= 9) {
+        int i = 0;
+        bool clear = true;
+        while (i < shape.depth) {
+            if (!(grid[shape.pos.x + shape.width][shape.pos.y + i].g == my_chartreuse.g
+            && grid[shape.pos.x + shape.width][shape.pos.y + i].b == my_chartreuse.b
+            && grid[shape.pos.x + shape.width][shape.pos.y + i].r == my_chartreuse.r)) {
+                clear = false;
+            }
+            i += 1;
+        }
+        if (clear) {
+            shape_STR clar = shape;
+            clar.shape_col = my_chartreuse;
+            drawTetShapes(img, clar, grid);
+            shape.pos.x += 1;
+            shapeDeets(shape);
+            drawTetShapes(img, shape, grid);
+        }
+    }
+}
+void GoLeft(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
+    if (shape.pos.x > 0) {
+        int i = 0;
+        bool clear = true;
+        while (i < shape.depth) {
+            if (!(grid[shape.pos.x - 1][shape.pos.y + i].g == my_chartreuse.g
+            && grid[shape.pos.x - 1][shape.pos.y + i].b == my_chartreuse.b
+            && grid[shape.pos.x - 1][shape.pos.y + i].r == my_chartreuse.r)) {
+                clear = false;
+            }
+            i += 1;
+        }
+        if (clear) {
+            shape_STR clar = shape;
+            clar.shape_col = my_chartreuse;
+            drawTetShapes(img, clar, grid);
+            shape.pos.x -= 1;
+            shapeDeets(shape);
+            drawTetShapes(img, shape, grid);
+        }
+    }
 }

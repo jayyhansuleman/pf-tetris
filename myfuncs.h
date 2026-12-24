@@ -43,6 +43,10 @@ bool TetDown(colour (&grid)[10][20]);
 void shapeDeets(shape_STR &shape);
 shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]);
 shape_STR generateNextShape(Picture &img, colour (&grid)[10][20]);
+bool genShapeSpace(colour (&grid)[10][20], shape_STR next);
+
 bool TetShapeDown(Picture &img, colour (&grid)[10][20], shape_STR &shape);
+void GoRight(Picture &img, colour (&grid)[10][20], shape_STR &shape);
+void GoLeft(Picture &img, colour (&grid)[10][20], shape_STR &shape);
 
 #endif

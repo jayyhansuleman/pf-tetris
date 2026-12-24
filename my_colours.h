@@ -22,7 +22,7 @@ inline const colour my_lightCyan = { 233, 237, 108 };
 inline const colour my_deepBlue  = {   0, 226,   0 };
 inline const colour my_goldenrod = { 162,  56, 229 };
 inline const colour my_lemon     = { 241,  79, 240 };
-inline const colour my_limeGreen = { 234,  70, 109 };
+inline const colour my_limeGreen = { 234,  10, 109 };
 inline const colour my_violet    = {  28, 231, 145 };
 inline const colour my_crimson   = {  47,  32, 217 }; 
 

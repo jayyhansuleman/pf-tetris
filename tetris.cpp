@@ -6,6 +6,7 @@
 #include "my_colours.h"
 #include <iostream>
 #include <raylib.h>
+#include <ctime>
 using namespace std;
 
 
@@ -15,6 +16,7 @@ Picture original_img;
 colour (grid)[10][20] = {};
 //bg size 516 × 637
 int main() {
+    srand(time(0));
     int b0 = 0, b1 = 0;
     int i = 0, j = 0, k = 0;
     int normRate = 64;
@@ -29,20 +31,37 @@ int main() {
     }
     drawBGgrid(img, grid);
     drawBGgrid(original_img, grid);
-    shape_STR current = generateNextShape(img, grid);
+
+    shape_STR current, next = generateNextShape(img, grid);
+    current = next;
+    next = generateNextShape(img, grid);
+
     cout << "Q: quit\n";
     while (display(img, fps)) {
-        if (is_key_pressed('Q')) {
+        if (is_key_down('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-        if (k == 16) {
-            k = 0;
-            current = generateNextShape(img, grid);
+        if (is_key_pressed(262)) {
+            GoRight(img, grid, current); //right arrow
         }
-        if (j == (fps)) {
+        if (is_key_pressed(263)) {
+            GoLeft(img,grid,current); //left arrow
+        }
+        if (k == 1) {
+            k = 0;
+            next = generateNextShape(img, grid);
+            
+        }
+        if (j == (fps / 2)) {
             j = 0;
-            TetShapeDown(img, grid, current);
-            k += 1;
+            if(!TetShapeDown(img, grid, current)) {
+                current = next;
+                if (!genShapeSpace(grid, current)) {
+                    j = fps;
+                    k = fps;
+                }
+                k += 1;
+            }
         }
         if (i == fps / 2) {
             i = 0;
