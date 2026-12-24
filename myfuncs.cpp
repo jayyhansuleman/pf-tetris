@@ -318,7 +318,6 @@ void TetDown(colour (&grid)[10][20], int min) {
     int x = 0, y = min;
     while (x < 10) {
         while (y >= 0) {
-            grid[x][y+1] = grid[x][y];
             if (y != 0) {
                 grid[x][y] = grid[x][y-1];
             }
@@ -814,16 +813,13 @@ bool TetShapeDown(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
     int i = 0;
     bool clear = true;
     while (i < shape.bot_points) {
-        if (!(grid[shape.bot_pos[i].x][shape.bot_pos[i].y + 1].g == my_chartreuse.g
+        if (shape.bot_pos[0].y > 18 || !(grid[shape.bot_pos[i].x][shape.bot_pos[i].y + 1].g == my_chartreuse.g
             && grid[shape.bot_pos[i].x][shape.bot_pos[i].y + 1].b == my_chartreuse.b
             && grid[shape.bot_pos[i].x][shape.bot_pos[i].y + 1].r == my_chartreuse.r)) 
             {
                 clear = false;
             }
         i += 1;
-    }
-    if (shape.bot_pos[0].y > 18) {
-        clear = false;
     }
     if (clear) {
         shape_STR clar = shape;
@@ -999,18 +995,19 @@ int lineclear(colour (&grid)[10][20]) {
         k = 0;
         i += 1;
     }
-    int n = lineclears - 1;
-    while (n >= 0) {
+    int n = 0;
+    while (n < lineclears) {
         while (k < 10) {
             grid[k][tobeclearedd[n]] = my_chartreuse;
             k += 1;
         }
-        n -= 1;
+        k = 0;
+        n += 1;
     }
-    n = lineclears - 1;
-    while (n >= 0) {
+    n = 0;
+    while (n < lineclears) {
         TetDown(grid, tobeclearedd[n]);
-        n -= 1;
+        n += 1;
     }
 
     if (lineclears == 1) score = 100;

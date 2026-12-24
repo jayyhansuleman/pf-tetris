@@ -19,10 +19,10 @@ int main() {
     srand(time(0));
     int b0 = 0, b1 = 0;
     int i = 0, j = 0, k = 0;
-    int normRate = 64;
-    int fps = normRate;
+    int speed = 10;
+    int fps = 128;
     int score = 0;
-    bool canGen;
+    bool gameover = false;
     
 
     if(!drawToPicture("tetrisbg.bmp",img)) {
@@ -51,36 +51,34 @@ int main() {
         }
         if (is_key_pressed(265)) {
             rotateTet(img, grid, current); //up arrow
-            cout << "Rotate\n";
         }
         if (k == 1) {
             k = 0;
             next = generateNextShape(img, grid);
-            
         }
-        if (j == (fps / 2)) {
+        if (j >= speed) {
             j = 0;
-            canGen = TetShapeDown(img, grid, current);
-            if (canGen) {
+            if(!TetShapeDown(img, grid, current)) {
                 score += lineclear(grid);
-            }
-            if(!canGen) {
                 current = next;
                 if (!genShapeSpace(grid, current)) {
-                    j = fps;
-                    k = fps;
+                    gameover = true;
                     cout << "Game over\n";
                 }
                 k += 1;
             }
         }
-        if (i == fps / 2) {
+        if (i >= fps / 2) {
             i = 0;
             drawTetShapes(img, current, grid);
             drawGrid(img, grid);
         }
-        i += 1;
-        j += 1;
+        if (!gameover) {
+            i += 1;
+            j += 1;
+        }
+        if (is_key_down(264)) speed = fps / 8;
+        else speed = fps / 2;
     }
 
     return 0;
