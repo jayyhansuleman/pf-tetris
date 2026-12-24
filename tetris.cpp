@@ -21,6 +21,8 @@ int main() {
     int i = 0, j = 0, k = 0;
     int normRate = 64;
     int fps = normRate;
+    int score = 0;
+    bool canGen;
     
 
     if(!drawToPicture("tetrisbg.bmp",img)) {
@@ -58,7 +60,11 @@ int main() {
         }
         if (j == (fps / 2)) {
             j = 0;
-            if(!TetShapeDown(img, grid, current)) {
+            canGen = TetShapeDown(img, grid, current);
+            if (canGen) {
+                score += lineclear(grid);
+            }
+            if(!canGen) {
                 current = next;
                 if (!genShapeSpace(grid, current)) {
                     j = fps;

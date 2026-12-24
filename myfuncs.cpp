@@ -314,39 +314,22 @@ void drawGrid(Picture &img, colour (&grid)[10][20]) {
     }
 }
 
-bool TetDown(colour (&grid)[10][20]) {
-    int x = 0, y = 18;
-    bool didAnyFall = false;
+void TetDown(colour (&grid)[10][20], int min) {
+    int x = 0, y = min;
     while (x < 10) {
         while (y >= 0) {
-            if (!(grid[x][y].b == my_chartreuse.b && grid[x][y].g == my_chartreuse.g && grid[x][y].r == my_chartreuse.r)) {
-                if (grid[x][y+1].b == my_chartreuse.b && grid[x][y+1].g == my_chartreuse.g && grid[x][y+1].r == my_chartreuse.r) {
-                    grid[x][y+1].b = grid[x][y].b;
-                    grid[x][y+1].g = grid[x][y].g;
-                    grid[x][y+1].r = grid[x][y].r;
-
-                    if (y != 0) {
-                        grid[x][y].b = grid[x][y-1].b;
-                        grid[x][y].g = grid[x][y-1].g;
-                        grid[x][y].r = grid[x][y-1].r;
-                    }
-                    else {
-                        grid[x][y].b = my_chartreuse.b; 
-                        grid[x][y].g = my_chartreuse.g;
-                        grid[x][y].r = my_chartreuse.r;
-                    }
-                    didAnyFall = true;
-                }
+            grid[x][y+1] = grid[x][y];
+            if (y != 0) {
+                grid[x][y] = grid[x][y-1];
             }
-            // cout << y << endl;
+            else {
+                grid[x][y] = my_chartreuse;
+            }
             y -= 1;
         }
-        y = 18;
+        y = min;
         x += 1;
     }
-
-    
-    return didAnyFall;
 }
 
 void shapeDeets(shape_STR &shape) {
@@ -990,4 +973,50 @@ void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
     }
     drawTetShapes(img, shape, grid);
 
+}
+
+int lineclear(colour (&grid)[10][20]) {
+    int i = 0;
+    int k = 0;
+    int score; //per lineclear. 1x100. 2x300. 3x500
+    int lineclears = 0;
+    bool line = true;
+    int tobeclearedd[20] = {};
+    while (i < 20) {
+        while (k < 10) {
+            if (grid[k][i].b == my_chartreuse.b && 
+                grid[k][i].g == my_chartreuse.g &&
+                grid[k][i].r == my_chartreuse.r) {
+                    line = false;
+                }
+            k += 1;
+        }
+        if (line) {
+            tobeclearedd[lineclears] = i;
+            lineclears += 1;
+        }
+        line = true;
+        k = 0;
+        i += 1;
+    }
+    int n = lineclears - 1;
+    while (n >= 0) {
+        while (k < 10) {
+            grid[k][tobeclearedd[n]] = my_chartreuse;
+            k += 1;
+        }
+        n -= 1;
+    }
+    n = lineclears - 1;
+    while (n >= 0) {
+        TetDown(grid, tobeclearedd[n]);
+        n -= 1;
+    }
+
+    if (lineclears == 1) score = 100;
+    else if (lineclears == 2) score = 300;
+    else if (lineclears == 3) score = 500;
+    else if (lineclears < 1) score = 0;
+    else score = 200 + (100*lineclears);
+    return score;
 }

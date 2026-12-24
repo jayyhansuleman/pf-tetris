@@ -52,4 +52,5 @@ void GoLeft(Picture &img, colour (&grid)[10][20], shape_STR &shape);
 
 void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape);
 
+int lineclear(colour (&grid)[10][20]);
 #endif
