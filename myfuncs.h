@@ -19,6 +19,7 @@ struct shape_STR {
     coord bot_pos[4] = {}; //positions of bottom points
     int width; // x-wise length
     int depth; // y-wise length
+    coord All_pos[4] = {}; //positions of all points
 };
 
 bool drawToPicture(const char filename[], Picture &img);
@@ -41,7 +42,7 @@ void drawGrid(Picture &img, colour (&grid)[10][20]);
 bool TetDown(colour (&grid)[10][20]);
 
 void shapeDeets(shape_STR &shape);
-shape_STR drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]);
+void drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]);
 shape_STR generateNextShape(Picture &img, colour (&grid)[10][20]);
 bool genShapeSpace(colour (&grid)[10][20], shape_STR next);
 
