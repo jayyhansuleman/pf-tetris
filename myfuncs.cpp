@@ -815,10 +815,10 @@ shape_STR generateNextShape(Picture &img, colour (&grid)[10][20]) {
 bool genShapeSpace(colour (&grid)[10][20], shape_STR next) {
     bool clear = true;
     int i = 0;
-    while (i < next.bot_points) {
-        if (grid[next.bot_pos[i].x][next.bot_pos[i].y].g != my_chartreuse.g || 
-            grid[next.bot_pos[i].x][next.bot_pos[i].y].b != my_chartreuse.b || 
-            grid[next.bot_pos[i].x][next.bot_pos[i].y].r != my_chartreuse.r) {
+    while (i < 4) {
+        if (grid[next.All_pos[i].x][next.All_pos[i].y].g != my_chartreuse.g || 
+            grid[next.All_pos[i].x][next.All_pos[i].y].b != my_chartreuse.b || 
+            grid[next.All_pos[i].x][next.All_pos[i].y].r != my_chartreuse.r) {
                 //the pos is NOT EQUAL TO CHARTREUSE so
                 clear = false;
             }
@@ -898,13 +898,16 @@ void GoLeft(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
     }
 }
 
-void rotateTet(shape_STR shape) {
+void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
     shape_STR rot;
+    int i = 0;
+    bool clear = true;
+    shape_STR clar = shape;
+    clar.shape_col = my_chartreuse;
+    drawTetShapes(img, clar, grid);
+
     if (shape.shape == 'I') {
         rot.shape = 'A';
-        rot.pos = shape.pos;
-        rot.shape_col = shape.shape_col;
-        shapeDeets(rot);
     }
     if (shape.shape == 'A') {
         rot.shape = 'I';
@@ -959,7 +962,23 @@ void rotateTet(shape_STR shape) {
     }
     if (shape.shape == 'P') {
         rot.shape = 'S';
-        
     }
 
+    rot.pos = shape.pos;
+    rot.shape_col = shape.shape_col;
+    shapeDeets(rot);
+    while (i < 4) {
+        if (grid[rot.All_pos[i].x][rot.All_pos[i].y].g == my_chartreuse.g && 
+        grid[rot.All_pos[i].x][rot.All_pos[i].y].b == my_chartreuse.b && 
+        grid[rot.All_pos[i].x][rot.All_pos[i].y].r == my_chartreuse.r) {
+            clear = false;
+        }
+        i += 1;
+    }
+    if (clear == false) {
+        drawTetShapes(img, shape, grid);
+    }
+    else {
+        drawTetShapes(img, rot, grid);
+    }
 }
