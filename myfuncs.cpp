@@ -988,6 +988,6 @@ void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
     if (clear == true) {
         shape = rot;
     }
-    drawTetShapes(img, rot, grid);
-    
+    drawTetShapes(img, shape, grid);
+
 }
