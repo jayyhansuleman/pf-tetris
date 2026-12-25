@@ -110,8 +110,5 @@ tetris shapes:
 
     To do:
       -Add other scoring possiblies
-      -Add ghost piece? No
-      -Write score and level (ie fix WriteNumbers)
-      -Make level options
-      -Fix the bg and make the Next grid
-      -ADD SOUND!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! check
+      -Make level options (speed change with time)
+      -Add mainn menu and pause menu

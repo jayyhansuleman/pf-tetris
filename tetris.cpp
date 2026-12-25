@@ -110,6 +110,7 @@ int main() {
                         PlaySound(game_over);
                         if (score > highscore) {
                             highscore = score;
+                            TetrisScores(img, original_img, highscore, score);
                         }
                         cout << "\n\nGame over\n";
                     }
