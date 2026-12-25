@@ -21,7 +21,6 @@ int main() {
     SetTraceLogLevel(LOG_ERROR);
 
     srand(time(0));
-    int b0 = 0, b1 = 0;
     int i = 0, j = 0, k = 0;
     int speed = 10;
     int fps = 128;
@@ -49,7 +48,6 @@ int main() {
         return 1;
     }
     drawBGgrid(img, grid);
-    drawBGgrid(original_img, grid);
 
     shape_STR current, next = generateNextShape(img, grid);
     current = next;
@@ -60,6 +58,7 @@ int main() {
     cout << "Up arrow to rotate\n";
     cout << "Down arrow for Hard Drop\n";
     cout << "Space to pause\n";
+    cout << "Enter to restart\n";
 
     while (display(img, fps)) {
         if (is_key_down('Q')) {
@@ -78,6 +77,14 @@ int main() {
             CloseAudioDevice();
 
             close_display();   // display() returns false next time, so the loop ends
+        }
+        if (is_key_down(257)) {
+            gameover = false;
+            drawBGgrid(img, grid);
+            next = generateNextShape(img, grid);
+            current = next;
+            next = generateNextShape(img, grid);
+            score = 0;
         }
         if (is_key_pressed(32)) {
             pause = !pause;
