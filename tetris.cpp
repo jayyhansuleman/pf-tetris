@@ -17,6 +17,9 @@ Picture original_img;
 colour (grid)[10][20] = {};
 //bg size 516 × 637
 int main() {
+
+    SetTraceLogLevel(LOG_ERROR);
+
     srand(time(0));
     int b0 = 0, b1 = 0;
     int i = 0, j = 0, k = 0;
@@ -31,8 +34,11 @@ int main() {
     fin >> highscore;
     fin.close();
     //----------------------------------------------------------
-
-
+    InitAudioDevice();
+    Sound move_piece = LoadSound("Sounds/Tetris (GB) (18)-move_piece.wav");
+    Sound game_over = LoadSound("Sounds/Tetris (GB) (25)-game_over.wav");
+    Sound rotate_piece = LoadSound("Sounds/Tetris (GB) (19)-rotate_piece.wav");
+    Sound piece_landed = LoadSound("Sounds/Tetris (GB) (27)-piece_landed.wav");
 
 
     if(!drawToPicture("tetrisbg.bmp",img)) {
@@ -59,17 +65,25 @@ int main() {
             fout << highscore;
             fout.close();
             //----------------------------------------------------------
+            UnloadSound(move_piece);
+            UnloadSound(game_over);
+            UnloadSound(rotate_piece);
+            UnloadSound(piece_landed);
+            CloseAudioDevice();
 
             close_display();   // display() returns false next time, so the loop ends
         }
         if (is_key_pressed(262)) {
             GoRight(img, grid, current); //right arrow
+            PlaySound(move_piece);
         }
         if (is_key_pressed(263)) {
             GoLeft(img,grid,current); //left arrow
+            PlaySound(move_piece);
         }
         if (is_key_pressed(265)) {
             rotateTet(img, grid, current); //up arrow
+            PlaySound(rotate_piece);
         }
         if (k == 1) {
             k = 0;
@@ -80,12 +94,16 @@ int main() {
             if(!TetShapeDown(img, grid, current)) {
                 score += lineclear(grid);
                 current = next;
+                PlaySound(piece_landed);
                 if (!genShapeSpace(grid, current)) {
                     gameover = true;
-                    cout << "Game over\n";
+                    PlaySound(game_over);
+                    cout << "Score: " << score;
+                    cout << "\n\nGame over\n";
                 }
                 k += 1;
             }
+
         }
         if (i >= fps / 2) {
             i = 0;

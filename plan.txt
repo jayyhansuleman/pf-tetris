@@ -106,3 +106,12 @@ tetris shapes:
         x x
           x
     }
+
+
+    To do:
+      -Add other scoring possiblies
+      -Add ghost piece? No
+      -Write score and level (ie fix WriteNumbers)
+      -Make level options
+      -Fix the bg and make the Next grid
+      -ADD SOUND!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! check

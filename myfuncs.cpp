@@ -972,6 +972,7 @@ void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape) {
 }
 
 int lineclear(colour (&grid)[10][20]) {
+    Sound line_clear = LoadSound("Sounds/Tetris (GB) (21)-line_clear.wav");
     int i = 0;
     int k = 0;
     int score; //per lineclear. 1x100. 2x300. 3x500
@@ -1015,5 +1016,9 @@ int lineclear(colour (&grid)[10][20]) {
     else if (lineclears == 3) score = 500;
     else if (lineclears < 1) score = 0;
     else score = 200 + (100*lineclears);
+
+    if (lineclears > 0) PlaySound(line_clear);
+    UnloadSound(line_clear);
+    
     return score;
 }
