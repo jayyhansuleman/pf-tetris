@@ -1,14 +1,10 @@
 *
 !*/
 !*.*
+output.bmp
 temp.cpp
 copy.cpp
 extras/
 .vs/
 .vscode/
-
-output.bmp
-output
-output.bmp
 .vscode/tasks.json
-output.bmp
