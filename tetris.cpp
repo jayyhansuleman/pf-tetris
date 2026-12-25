@@ -27,6 +27,7 @@ int main() {
     int fps = 128;
     int score = 0;
     bool gameover = false;
+    bool pause = false;
     
     int highscore = 0;
     //----------------------------------------------------------
@@ -55,8 +56,12 @@ int main() {
     next = generateNextShape(img, grid);
 
     cout << "Q: quit\n";
+    cout << "Left and Right arrow for Movement\n";
+    cout << "Up arrow to rotate\n";
+    cout << "Down arrow for Hard Drop\n";
+    cout << "Space to pause\n";
+
     while (display(img, fps)) {
-        // cout << get_mouse_pos().x << ", " << get_mouse_pos().y << endl;
         if (is_key_down('Q')) {
             //----------------------------------------------------------
             if (score > highscore) {
@@ -74,50 +79,57 @@ int main() {
 
             close_display();   // display() returns false next time, so the loop ends
         }
-        if (is_key_pressed(262)) {
-            GoRight(img, grid, current); //right arrow
-            PlaySound(move_piece);
+        if (is_key_pressed(32)) {
+            pause = !pause;
         }
-        if (is_key_pressed(263)) {
-            GoLeft(img,grid,current); //left arrow
-            PlaySound(move_piece);
-        }
-        if (is_key_pressed(265)) {
-            rotateTet(img, grid, current); //up arrow
-            PlaySound(rotate_piece);
-        }
-        if (k == 1) {
-            k = 0;
-            next = generateNextShape(img, grid);
-        }
-        if (j >= speed) {
-            j = 0;
-            if(!TetShapeDown(img, grid, current)) {
-                score += lineclear(grid);
-                current = next;
-                PlaySound(piece_landed);
-                if (!genShapeSpace(grid, current)) {
-                    gameover = true;
-                    PlaySound(game_over);
-                    cout << "Score: " << score;
-                    cout << "\n\nGame over\n";
-                }
-                k += 1;
+        if (!pause) {
+            if (!gameover && is_key_pressed(262)) {
+                GoRight(img, grid, current); //right arrow
+                PlaySound(move_piece);
             }
+            if (!gameover && is_key_pressed(263)) {
+                GoLeft(img,grid,current); //left arrow
+                PlaySound(move_piece);
+            }
+            if (!gameover && is_key_pressed(265)) {
+                rotateTet(img, grid, current); //up arrow
+                PlaySound(rotate_piece);
+            }
+            if (k == 1) {
+                k = 0;
+                next = generateNextShape(img, grid);
+            }
+            if (j >= speed) {
+                j = 0;
+                if(!TetShapeDown(img, grid, current)) {
+                    score += lineclear(grid);
+                    current = next;
+                    PlaySound(piece_landed);
+                    if (!genShapeSpace(grid, current)) {
+                        gameover = true;
+                        PlaySound(game_over);
+                        if (score > highscore) {
+                            highscore = score;
+                        }
+                        cout << "\n\nGame over\n";
+                    }
+                    k += 1;
+                }
 
+            }
+            if (i >= fps / 2) {
+                i = 0;
+                TetrisScores(img, original_img, highscore, score);
+                drawTetShapes(img, current, grid);
+                drawGrid(img, grid);
+            }
+            if (!gameover) {
+                i += 1;
+                j += 1;
+            }
+            if (is_key_down(264)) speed = fps / 8;
+            else speed = fps / 2;
         }
-        if (i >= fps / 2) {
-            i = 0;
-            TetrisScores(img, original_img, highscore, score);
-            drawTetShapes(img, current, grid);
-            drawGrid(img, grid);
-        }
-        if (!gameover) {
-            i += 1;
-            j += 1;
-        }
-        if (is_key_down(264)) speed = fps / 8;
-        else speed = fps / 2;
     }
 
     return 0;
