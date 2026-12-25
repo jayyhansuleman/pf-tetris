@@ -28,8 +28,8 @@ void drawHorizontalLine (Picture &img, int posX, int posY, int length, int thick
 void drawVerticalLine (Picture &img, int posX, int posY, int length, int thickness, colour col);
 
 void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int num);
-void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int value);
-//FIX ZEROES!!!!!!!!!!!!!!!!!!!
+void drawMultiNumbersChar(Picture &img, int posX, int posY, int fontsize, colour col, char value[100]);
+void drawMultiNumbersInt(Picture &img, int posX, int posY, int fontsize, colour col, int score);
 
 colour pickTetBlockColour();
 void drawTet(Picture &img, int box0, int box1, colour col, colour (&grid)[10][20]);
@@ -53,4 +53,6 @@ void GoLeft(Picture &img, colour (&grid)[10][20], shape_STR &shape);
 void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape);
 
 int lineclear(colour (&grid)[10][20]);
+
+void TetrisScores(Picture &img,Picture original_img, int highscore, int score);
 #endif

@@ -174,23 +174,35 @@ void drawNumbers(Picture &img, int posX, int posY, int fontsize, colour col, int
         drawVerticalLine(img, posX, posY + (length / 2), length / 2, thickness_V, col);
         drawVerticalLine(img, posX + length, posY + length, length / 2, thickness_V, col);
     }
-    else {
-        cout << "Invalid input.\n";
-    }
 }
 
-void drawMultiNumbers(Picture &img, int posX, int posY, int fontsize, colour col, char value[100]) {
+void drawMultiNumbersChar(Picture &img, int posX, int posY, int fontsize, colour col, char value[100]) {
     int num;
     int x = posX;
     int i = 0;
     while (i < 100) {
-        num = (int)value[i];
+        num = value[i] - char('0');
         drawNumbers(img, x, posY, fontsize, col, num);
         x += 8*fontsize;
         i += 1;
     }
-}//FIX ZEROES!!!!!!!!!!!!!!!!!!!
-//value leadinng zeroes disappear :(
+}
+void drawMultiNumbersInt(Picture &img, int posX, int posY, int fontsize, colour col, int score) {
+    char value[100] = {};
+    int copy = score;
+    int i = 0;
+    while (copy > 9) {
+        copy = (copy - (copy % 10)) / 10;
+        i += 1;
+    }
+    copy = score;
+    while (i >= 0) {
+        value[i] = copy % 10 + '0';
+        copy = (copy - (copy % 10)) / 10;
+        i -= 1;
+    }
+    drawMultiNumbersChar(img, posX, posY, fontsize, col, value);
+}
 
 colour pickTetBlockColour() {
     int choice;
@@ -1025,4 +1037,22 @@ int lineclear(colour (&grid)[10][20]) {
     UnloadSound(line_clear);
 
     return score;
+}
+
+void TetrisScores(Picture &img,Picture original_img, int highscore, int score) {
+    //highscore 388, 305, 5
+    int x = 365; int y = 170;
+    while (x < 565) {
+        while (y < 510) {
+            img.pic[y][x][r] = original_img.pic[y][x][r];
+            img.pic[y][x][g] = original_img.pic[y][x][g];
+            img.pic[y][x][b] = original_img.pic[y][x][b];
+            y += 1;
+        }
+        y = 0;
+        x += 1;
+    }
+    // 367,170 to 565, 507
+    drawMultiNumbersInt(img, 388, 305, 5, my_darkgreen, highscore);
+    drawMultiNumbersInt(img, 388, 460, 5, my_darkgreen, score);
 }

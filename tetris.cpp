@@ -56,6 +56,7 @@ int main() {
 
     cout << "Q: quit\n";
     while (display(img, fps)) {
+        // cout << get_mouse_pos().x << ", " << get_mouse_pos().y << endl;
         if (is_key_down('Q')) {
             //----------------------------------------------------------
             if (score > highscore) {
@@ -107,6 +108,7 @@ int main() {
         }
         if (i >= fps / 2) {
             i = 0;
+            TetrisScores(img, original_img, highscore, score);
             drawTetShapes(img, current, grid);
             drawGrid(img, grid);
         }
