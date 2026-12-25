@@ -229,7 +229,7 @@ colour pickTetBlockColour() {
 }
 
 void drawTet(Picture &img, int box0, int box1, colour col, colour (&grid)[10][20]) {
-    int firstBlock[]= {26,55};
+    int firstBlock[]= {26,60};
     int x = firstBlock[0] + (box0*33);
     // cout << "x: ";
     // cin >> x;
@@ -251,8 +251,7 @@ void drawTet(Picture &img, int box0, int box1, colour col, colour (&grid)[10][20
     drawVerticalLine(img,xq,yq,l,t,my_black);
     drawVerticalLine(img,xw,yq,l,t,my_black);
 
-
-    grid[box0][box1] = col;
+    if (!(box0 > 9 || box1 > 19)) grid[box0][box1] = col;
 }
 
 void drawBGgrid(Picture &img, colour (&grid)[10][20]) {
@@ -783,12 +782,26 @@ void drawTetShapes(Picture &img, shape_STR shape, colour (&grid)[10][20]) {
 
 shape_STR generateNextShape(Picture &img, colour (&grid)[10][20]) {
     shape_STR next;
+    int i = 11, j = 16;
     pickRandomShape(next);
-    next.pos = {13,16};
+    next.pos = {i,j};
     next.shape_col = pickTetBlockColour();
     shapeDeets(next);
+    
+    while (i < 16) {
+        while (j < 20) {
+            drawTet(img, i, j, my_chartreuse, grid);
+            j += 1;
+        }
+        j = 16;
+        i += 1;
+    }
+    i = 0;
+    while (i < 4) {
+        drawTet(img, next.All_pos[i].x, next.All_pos[i].y, next.shape_col, grid);
+        i += 1;
+    }
 
-    drawTetShapes(img, next, grid);
 
     pickRandomPos(next);
     shapeDeets(next);
@@ -1019,6 +1032,6 @@ int lineclear(colour (&grid)[10][20]) {
 
     if (lineclears > 0) PlaySound(line_clear);
     UnloadSound(line_clear);
-    
+
     return score;
 }
