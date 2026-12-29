@@ -175,6 +175,6 @@ int main() {
 //score at 390,260. size 40
 /*
 Build and run on Linux:
-g++ -std=c++17 -O2 tetris.cpp helper.cpp myfuncs.cpp -o tet -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+g++ -std=c++17 -O2 tetris.cpp helper.cpp myfuncs.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 ./tetris_app
 */

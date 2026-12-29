@@ -50,53 +50,23 @@ Read `manual/manual.pdf` for the full project description.
 
 **Windows**: open `C:\raylib\w64devkit\w64devkit.exe`, `cd` into your project folder, then:
 ```
-g++ tetris.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
+g++ tetris.cpp helper.cpp myfuncs.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
 ./tetris_app.exe
 ```
 
 **macOS**: open Terminal, `cd` into your project folder, then:
 ```
-g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
+g++ -std=c++17 tetris.cpp helper.cpp myfuncs.cpp-o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
 ./tetris_app
 ```
 
 **Linux**: open a terminal, `cd` into your project folder, then:
 ```
-g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+g++ -std=c++17 tetris.cpp helper.cpp myfuncs.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 ./tetris_app
 ```
 
 If you add your own `.cpp` files, add them to the command, e.g. `g++ tetris.cpp helper.cpp board.cpp ...`
-
-## Helper functions at a glance
-
-```cpp
-bool display(Picture& img, int fps);   // show img; returns false when the window is closed
-void close_display();                  // close the window yourself
-
-Position get_mouse_pos();              // mouse .x and .y
-bool is_mouse_left_down();             // held   (every frame)
-bool is_mouse_left_pressed();          // clicked (once)
-bool is_mouse_right_down();
-bool is_mouse_right_pressed();
-
-bool is_key_down(int key);             // held   (every frame), e.g. is_key_down('A')
-bool is_key_pressed(int key);          // pressed (once),      e.g. is_key_pressed(257) for Enter
-
-double get_time();                     // seconds since the window opened
-```
-The key code table is at the bottom of `helper.h` and at the end of the manual.
-
-## Tips
-
-- `img.pic[y][x][c]`: **row first, then column**. `(0,0)` is the **top-left** corner. `c` is 0 = red, 1 = green, 2 = blue (0–255).
-- Keep your `Picture` variables **global** and pass them to functions **by reference** (`Picture& img`). A picture is about 3 MB.
-- Always check that `x` and `y` are inside `0..W-1` and `0..H-1` before writing a pixel.
-- Redraw the whole picture every frame: background first, then the board and the pieces on top.
-- Use `get_time()` to decide when the piece falls one more row, not the number of frames.
-- Use `is_key_pressed` when something should happen **once** per press (e.g. rotate), and `is_key_down` when it should keep happening while held (e.g. soft drop).
-- Do not use `std::cin` inside the `display` loop. The window freezes while it waits.
-- Esc does **not** close the window, so you can use it in your program.
 
 ## Common problems
 
@@ -160,4 +130,3 @@ Highscores
 
 **Known problems / things that do not work:**
 No gameover screen. Left/right movement of tetris blocks is once per press, instead of longpress. No rotation at edge.
- 
