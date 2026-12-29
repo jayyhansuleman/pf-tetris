@@ -147,6 +147,9 @@ int main() {
                         }
                         cout << "\n\nGame over\n";
                     }
+                    else {
+                        score += 10;
+                    }
                     k += 1;
                 }
 
