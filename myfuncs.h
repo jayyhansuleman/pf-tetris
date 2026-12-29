@@ -55,4 +55,5 @@ void rotateTet(Picture &img, colour (&grid)[10][20], shape_STR &shape);
 int lineclear(colour (&grid)[10][20]);
 
 void TetrisScores(Picture &img,Picture original_img, int highscore, int score);
+void gameoverscreen(Picture &img);
 #endif

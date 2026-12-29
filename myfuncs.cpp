@@ -1056,3 +1056,19 @@ void TetrisScores(Picture &img,Picture original_img, int highscore, int score) {
     drawMultiNumbersInt(img, 388, 305, 5, my_darkgreen, highscore);
     drawMultiNumbersInt(img, 388, 460, 5, my_darkgreen, score);
 }
+
+void gameoverscreen(Picture &img) {
+    Picture go;
+    drawToPicture("gameover.bmp", go);
+    int x = 0, y = 0;
+    while (x < go.W) {
+        while (y < go.H) {
+            img.pic[y + 200][x + 30][r] = go.pic[y][x][r];
+            img.pic[y + 200][x + 30][g] = go.pic[y][x][g];
+            img.pic[y + 200][x + 30][b] = go.pic[y][x][b];
+            y += 1;
+        }
+        y = 0;
+        x += 1;
+    }
+}

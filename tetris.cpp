@@ -146,6 +146,7 @@ int main() {
                             TetrisScores(img, original_img, highscore, score);
                         }
                         cout << "\n\nGame over\n";
+                        gameoverscreen(img);
                     }
                     else {
                         score += 10;
