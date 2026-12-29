@@ -4,7 +4,7 @@
 
 **Roll Number:** BSCS26002
 
-**Deadline:** 16 December 2026
+**Deadline:** 01 January 2027
 
 ---
 
@@ -126,16 +126,38 @@ will lose these marks.
 
 **How to use my program (controls):**
 
-- 
+𝐌𝐨𝐯𝐞 𝐛𝐥𝐨𝐜𝐤 𝐥𝐞𝐟𝐭/𝐫𝐢𝐠𝐡𝐭   -   𝐋𝐞𝐟𝐭/𝐑𝐢𝐠𝐡𝐭 𝐚𝐫𝐫𝐨𝐰  
+
+𝐑𝐨𝐭𝐚𝐭𝐞 𝐛𝐥𝐨𝐜𝐤          -   𝐔𝐩 𝐚𝐫𝐫𝐨𝐰 
+
+𝐇𝐚𝐫𝐝 𝐝𝐫𝐨𝐩           -   𝐃𝐨𝐰𝐧 𝐚𝐫𝐫𝐨𝐰 
+
+𝐑𝐞𝐬𝐭𝐚𝐫𝐭              -   𝐄𝐍𝐓𝐄𝐑 
+
+𝐏𝐚𝐮𝐬𝐞               -   𝐒𝐩𝐚𝐜𝐞 
+
+𝐐𝐮𝐢𝐭                -   𝐐
+ 
 
 **Features that work:**
+Rotation
+Left right movement
+Fast down
+Restart
+Pause
+Score
+Highscore
+Gameover
 
-- 
 
 **Extra features (bonus):**
+Start menu
+Pause menu
+Restart capability
+Next/ UPcoming block
+Highscores
 
-- 
 
 **Known problems / things that do not work:**
-
-- 
+No gameover screen. Left/right movement of tetris blocks is once per press, instead of longpress. No rotation at edge.
+ 
