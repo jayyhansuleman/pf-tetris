@@ -14,6 +14,10 @@ using namespace std;
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 Picture original_img;
+Picture pausemenu;
+Picture startmenu;
+Picture temp;
+
 colour (grid)[10][20] = {};
 //bg size 516 × 637
 int main() {
@@ -27,6 +31,7 @@ int main() {
     int score = 0;
     bool gameover = false;
     bool pause = false;
+    bool start = true;
     
     int highscore = 0;
     //----------------------------------------------------------
@@ -47,11 +52,18 @@ int main() {
     if(!drawToPicture("tetrisbg.bmp",original_img)) {
         return 1;
     }
-    drawBGgrid(img, grid);
+    if(!drawToPicture("startmenu.bmp", startmenu)) {
+        return 1;
+    }
+    if (!drawToPicture("pausemenu.bmp", pausemenu)) {
+        return 1;
+    }
+    temp = img;
+    img = startmenu;
 
-    shape_STR current, next = generateNextShape(img, grid);
-    current = next;
-    next = generateNextShape(img, grid);
+    
+
+    shape_STR current, next;
 
     cout << "Q: quit\n";
     cout << "Left and Right arrow for Movement\n";
@@ -78,18 +90,32 @@ int main() {
 
             close_display();   // display() returns false next time, so the loop ends
         }
-        if (is_key_down(257)) {
+        if (is_key_down(257) || (start && is_mouse_left_pressed() && GetMousePosition().x > 39 && GetMousePosition().x < 551 && GetMousePosition().y > 220 && GetMousePosition().y < 390)) { //Enter
+            if (start) start = !start;
             gameover = false;
+            img = original_img;
             drawBGgrid(img, grid);
             next = generateNextShape(img, grid);
             current = next;
             next = generateNextShape(img, grid);
             score = 0;
         }
-        if (is_key_pressed(32)) {
+        if (is_key_pressed(32) || (pause && is_mouse_left_pressed() && GetMousePosition().x > 25 && GetMousePosition().x < 551 && GetMousePosition().y > 200 && GetMousePosition().y < 320)) { //space bar
+            if (pause) {
+                img = temp;
+            }
+            if (!pause) {
+                temp = img;
+                img = pausemenu;
+            }
             pause = !pause;
         }
-        if (!pause) {
+        if (pause && is_mouse_left_pressed() && GetMousePosition().x > 25 && GetMousePosition().x < 551 && GetMousePosition().y > 320 && GetMousePosition().y < 435) {
+            img = startmenu;
+            start = true;
+            pause = false;
+        }
+        if (!pause && !start) {
             if (!gameover && is_key_pressed(262)) {
                 GoRight(img, grid, current); //right arrow
                 PlaySound(move_piece);
