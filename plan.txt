@@ -105,5 +105,6 @@ tetris shapes:
 
 
     To do:
-      -Add other scoring possiblies
       -Make level options (speed change with time)
+      -Make left/right change on long-press
+      -GAMEOVER screen
