@@ -90,7 +90,7 @@ int main() {
 
             close_display();   // display() returns false next time, so the loop ends
         }
-        if (is_key_down(257) || (start && is_mouse_left_pressed() && GetMousePosition().x > 39 && GetMousePosition().x < 551 && GetMousePosition().y > 220 && GetMousePosition().y < 390)) { //Enter
+        if (is_key_down(257) || (start && is_mouse_left_pressed() && GetMousePosition().x > 39 && GetMousePosition().x < 551 && GetMousePosition().y > 220 && GetMousePosition().y < 390) || (gameover && is_mouse_left_pressed() && GetMousePosition().x > 29 && GetMousePosition().x < 370 && GetMousePosition().y > 199 && GetMousePosition().y < 492)) { //Enter
             if (start) start = !start;
             gameover = false;
             img = original_img;

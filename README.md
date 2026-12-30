@@ -126,6 +126,7 @@ Pause menu
 Restart capability
 Next/ UPcoming block
 Highscores
+Buttons for START, UNPAUSE, RESTART, GAME OVER (ie restart)
 
 
 **Known problems / things that do not work:**
